@@ -1,0 +1,10 @@
+line_item,heads,subtotal,note
+HRIS active headcount,502739,False,Source of truth for heads; all active employment records at month end
+Less: unpaid leave of absence,-6083,False,"Active in HRIS, no payroll record in the period"
+Less: terminations after payroll cutoff,-1709,False,"Timing - separated before month end, paid in the following cycle"
+Add: contingent and agency workers,9351,False,"Paid through payroll, not carried as HRIS employees"
+= Payroll paid headcount,504298,True,
+Less: part-time FTE conversion,-13725,False,Ledger carries FTE; part-time heads convert at scheduled hours
+Less: capitalized project labor,-2112,False,"Charged to capital, not to operating expense"
+= Ledger FTE (employee expense basis),488461,True,
+Unexplained residual,307,False,Within 503 head tolerance (10 bps)

@@ -62,6 +62,7 @@ nav{background:var(--navy);padding:0 3rem;display:flex;align-items:center;justif
 .stat-box{background:var(--white);border:1px solid var(--border);border-top:3px solid var(--orange);padding:1.25rem;text-align:center;border-radius:2px}
 .stat-num{font-size:24px;font-weight:700;color:var(--navy-2)}
 .stat-num.pos{color:var(--green)}
+.stat-num.neg{color:var(--red)}
 .stat-label{font-size:11px;letter-spacing:0.03em;text-transform:uppercase;color:var(--text-light);margin-top:6px}
 
 .chart-frame{background:var(--white);border:1px solid var(--border);padding:1.25rem;margin:1.5rem 0;position:relative}
@@ -79,6 +80,27 @@ nav{background:var(--navy);padding:0 3rem;display:flex;align-items:center;justif
 .bridge-list .val{font-weight:700;text-align:right;min-width:90px}
 .bridge-list .val.fav{color:var(--green)}
 .bridge-list .val.unfav{color:var(--orange-dark)}
+
+.rf-wrap{overflow-x:auto;margin:1.5rem 0}
+.rf-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--white);border:1px solid var(--border);min-width:460px}
+.rf-table th{background:var(--navy-2);color:var(--white);font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;padding:0.7rem 0.9rem;text-align:right;white-space:nowrap}
+.rf-table th:first-child{text-align:left}
+.rf-table td{padding:0.6rem 0.9rem;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums;color:var(--text-mid);white-space:nowrap}
+.rf-table td:first-child{text-align:left;color:var(--text)}
+.rf-table tr.sub td:first-child{padding-left:1.6rem}
+.rf-table tr.total td{font-weight:700;color:var(--text);background:var(--smoke);border-top:2px solid var(--navy-2);border-bottom:1px solid var(--border)}
+.rf-table tr.memo td{font-size:12px;color:var(--text-light);background:var(--cream)}
+.rf-table .fav{color:var(--green);font-weight:600}
+.rf-table .unfav{color:var(--red);font-weight:600}
+.rf-note{font-size:12px;color:var(--text-light);margin-top:-0.5rem;margin-bottom:1.5rem;line-height:1.6;max-width:680px}
+
+.wf-frame{background:var(--white);border:1px solid var(--border);padding:1.25rem 1rem 0.75rem;margin:1.5rem 0;position:relative}
+.wf-frame::before{content:'ROLL FORWARD';position:absolute;top:-10px;right:16px;background:var(--navy-2);color:var(--white);font-size:10px;font-weight:700;letter-spacing:0.05em;padding:2px 8px;border-radius:2px}
+.wf-frame svg{width:100%;height:auto;display:block}
+
+.callout{background:var(--red-bg);border:1px solid var(--border);border-left:4px solid var(--red);padding:1.1rem 1.4rem;margin:1.5rem 0;font-size:13.5px;color:var(--text-mid);line-height:1.7;max-width:680px}
+.callout-title{font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:5px}
+.callout strong{color:var(--text)}
 
 .action-list{margin:1.5rem 0}
 .action-item{display:flex;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--border)}
@@ -113,6 +135,7 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
 .stat-row{grid-template-columns:1fr}
 .stack-grid{grid-template-columns:1fr}
 .bridge-list li{grid-template-columns:1fr;gap:0.4rem}
+.rf-table{font-size:12px}
 .bridge-list .val{text-align:left}
 .p-title{font-size:27px}
 }
@@ -135,10 +158,11 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
 <h1 class="p-title">Amazon Hub Delivery<br>Variance <span class="accent">Bridge</span> Analysis</h1>
 <div class="p-tags">
 <span class="p-tag">SQL · Variance Bridge</span>
+<span class="p-tag">Headcount Roll Forward</span>
 <span class="p-tag">Python · Matplotlib</span>
 <span class="p-tag">Synthetic Data</span>
 </div>
-<p class="p-summary">A weekly plan-vs-actual cost tracker for a 40-hub delivery network, decomposed into volume and rate effects using the standard FP&A bridge method — mirroring the weekly business review (WBR) workflow used by Amazon's Hub Delivery Finance team.</p>
+<p class="p-summary">A weekly plan-vs-actual tracker for a 40-hub delivery network covering both cost lines: package cost decomposed into volume and rate effects, and a monthly headcount roll forward — starts, attrition and open requisitions — feeding an employee cost line that bridges on the same math.</p>
 </div>
 <div class="truck-scene">
 <svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
@@ -164,7 +188,7 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
 
 <div style="padding:0 4rem">
 <div class="disclosure">
-<strong>Data disclosure:</strong> Amazon does not publish Hub Delivery financials. This dataset is synthetic — generated to be realistic based on public information (the &gt;100% YoY network growth cited in Amazon's own job postings, typical last-mile per-package economics, and standard FP&A plan structures). Every assumption is documented in the data generation script. This is a modeling exercise, not real Amazon data.
+<strong>Data disclosure:</strong> Amazon does not publish Hub Delivery financials. This dataset is synthetic — generated to be realistic based on public information (the &gt;100% YoY network growth cited in Amazon's own job postings, typical last-mile per-package economics, and standard FP&A plan structures). Headcount, attrition and fully-loaded compensation figures are synthetic on the same basis — Amazon publishes none of them. Every assumption is documented in the data generation scripts. This is a modeling exercise, not real Amazon data.
 </div>
 </div>
 
@@ -173,7 +197,7 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
 <section>
 <div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M12 2 L4 7 V17 L12 22 L20 17 V7 Z"/><path d="M4 7 L12 12 L20 7 M12 12 V22"/></svg></div><div class="section-label">Stop 01 · The problem</div></div>
 <div class="section-title">Why did actual cost <span class="accent">diverge</span> from plan?</div>
-<p>Hub Delivery Finance tracks weekly plan-vs-actual performance across a fast-growing network of small-business delivery partners. When actual cost misses plan, the first question is always the same: was it driven by <strong>volume</strong> (more or fewer packages than expected) or <strong>rate</strong> (paying more or less per package than budgeted)? This project builds that decomposition end to end — from raw weekly data, through SQL, to a WBR-ready chart and a written action plan.</p>
+<p>Hub Delivery Finance tracks weekly plan-vs-actual performance across a fast-growing network of small-business delivery partners. When actual cost misses plan, the first question is always the same: was it driven by <strong>volume</strong> (more or fewer packages than expected) or <strong>rate</strong> (paying more or less per package than budgeted)? This project builds that decomposition end to end — from raw weekly data, through SQL, to a WBR-ready chart and a written action plan. It then does the same for the second cost line the program carries: the <strong>headcount</strong> of the org running it, rolled forward month by month and bridged into employee cost.</p>
 
 <div class="stat-row">
 <div class="stat-box"><div class="stat-num">$2.27M</div><div class="stat-label">H1 Plan Cost</div></div>
@@ -187,8 +211,36 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
 <div class="section-title">Plan vs. <span class="accent">actual</span> cost trend</div>
 <p>26 weeks of network-level cost, plotted against plan, with favorable/unfavorable shading — the same view used to open a weekly business review.</p>
 <div class="chart-frame">
-<img src="output/variance_bridge.png" alt="Hub Delivery plan vs actual cost trend and variance bridge waterfall chart">
-<div class="chart-caption">Weekly cost trend (top) and cumulative H1 variance bridge (bottom), generated in Python from live SQL query output</div>
+<svg viewBox="0 0 720 230" role="img" aria-label="Weekly plan versus actual network cost across 26 weeks. Actual cost tracks below plan from week 10 onward, with the favorable gap widening to roughly 25 percent by week 26.">
+  <g stroke="#EAEDED" stroke-width="1">
+    <line x1="62" y1="47.1" x2="700" y2="47.1"/>
+    <line x1="62" y1="75.7" x2="700" y2="75.7"/>
+    <line x1="62" y1="104.3" x2="700" y2="104.3"/>
+    <line x1="62" y1="132.9" x2="700" y2="132.9"/>
+    <line x1="62" y1="161.4" x2="700" y2="161.4"/>
+  </g>
+  <g fill="#8A8D8F" font-size="10.5" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="end">
+    <text x="54" y="51">$125k</text><text x="54" y="79.5">$100k</text>
+    <text x="54" y="108">$75k</text><text x="54" y="136.5">$50k</text><text x="54" y="165">$25k</text>
+  </g>
+  <line x1="62" y1="190" x2="700" y2="190" stroke="#565959" stroke-width="1.5"/>
+  <polygon points="62.0,125.9 87.5,126.8 113.0,122.6 138.6,119.8 164.1,120.3 189.6,120.8 215.1,118.0 240.6,117.2 266.2,114.4 291.7,114.2 317.2,111.2 342.7,104.5 368.2,106.0 393.8,97.6 419.3,95.0 444.8,92.7 470.3,98.1 495.8,96.2 521.4,92.7 546.9,91.8 572.4,86.8 597.9,90.6 623.4,86.2 649.0,84.5 674.5,84.1 700.0,81.6 700.0,43.5 674.5,47.5 649.0,51.4 623.4,55.1 597.9,58.8 572.4,62.4 546.9,65.9 521.4,69.2 495.8,75.0 470.3,78.2 444.8,81.2 419.3,86.5 393.8,91.2 368.2,96.7 342.7,99.3 317.2,104.5 291.7,108.2 266.2,110.4 240.6,112.6 215.1,114.7 189.6,116.7 164.1,118.7 138.6,120.7 113.0,122.6 87.5,124.4 62.0,126.2" fill="#067D62" fill-opacity="0.13"/>
+  <polyline points="62.0,126.2 87.5,124.4 113.0,122.6 138.6,120.7 164.1,118.7 189.6,116.7 215.1,114.7 240.6,112.6 266.2,110.4 291.7,108.2 317.2,104.5 342.7,99.3 368.2,96.7 393.8,91.2 419.3,86.5 444.8,81.2 470.3,78.2 495.8,75.0 521.4,69.2 546.9,65.9 572.4,62.4 597.9,58.8 623.4,55.1 649.0,51.4 674.5,47.5 700.0,43.5" fill="none" stroke="#37475A" stroke-width="2" stroke-dasharray="6 4"/>
+  <polyline points="62.0,125.9 87.5,126.8 113.0,122.6 138.6,119.8 164.1,120.3 189.6,120.8 215.1,118.0 240.6,117.2 266.2,114.4 291.7,114.2 317.2,111.2 342.7,104.5 368.2,106.0 393.8,97.6 419.3,95.0 444.8,92.7 470.3,98.1 495.8,96.2 521.4,92.7 546.9,91.8 572.4,86.8 597.9,90.6 623.4,86.2 649.0,84.5 674.5,84.1 700.0,81.6" fill="none" stroke="#FF9900" stroke-width="2.5" stroke-linejoin="round"/>
+  <g font-size="11.5" fill="#565959" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <text x="62" y="206">Wk 1</text><text x="215" y="206">Wk 7</text><text x="368" y="206">Wk 13</text>
+    <text x="521" y="206">Wk 20</text><text x="700" y="206">Wk 26</text>
+  </g>
+  <g font-size="11.5" font-family="-apple-system,Segoe UI,Arial,sans-serif">
+    <line x1="330" y1="222" x2="356" y2="222" stroke="#37475A" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="362" y="226" fill="#565959">Plan</text>
+    <line x1="410" y1="222" x2="436" y2="222" stroke="#FF9900" stroke-width="2.5"/>
+    <text x="442" y="226" fill="#565959">Actual</text>
+    <rect x="500" y="217" width="12" height="9" fill="#067D62" fill-opacity="0.13"/>
+    <text x="518" y="226" fill="#565959">Favorable variance</text>
+  </g>
+</svg>
+<div class="chart-caption">Weekly network cost, plan vs. actual — 26 weeks, $2.27M plan against $1.96M actual. The gap opens from week 10 as volume runs below forecast.</div>
 </div>
 </section>
 
@@ -216,7 +268,140 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
 </section>
 
 <section>
-<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M4 4 h16 v4 H4 z M6 8 v12 h12 V8 M10 12 h4"/></svg></div><div class="section-label">Stop 04 · SQL</div></div>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.2 5.5-5.2s5.5 1.9 5.5 5.2"/><path d="M17 7v6M14 10h6"/></svg></div><div class="section-label">Stop 04 · Headcount</div></div>
+<div class="section-title">The labor line: <span class="accent">headcount</span> roll forward</div>
+<p>The same network growth that drives package volume drives the org standing behind it — partner onboarding, driver support, field operations. Central headcount planning tracks that org on a monthly roll forward: <strong>beginning headcount + starts − attrition = ending headcount</strong>, with the open requisition pipeline sitting behind the starts line. It is the unit-volume half of labor cost, and it has to be closed before the dollars mean anything.</p>
+
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num">22</div><div class="stat-label">Ending HC vs. 27.1 plan</div></div>
+<div class="stat-box"><div class="stat-num neg">−5.1</div><div class="stat-label">Heads below plan (−18.7%)</div></div>
+<div class="stat-box"><div class="stat-num">7</div><div class="stat-label">Reqs open at 30 Jun</div></div>
+</div>
+
+<div class="rf-wrap">
+<table class="rf-table">
+<thead><tr><th>H1 2025 roll forward</th><th>Plan</th><th>Actual</th><th>Variance</th></tr></thead>
+<tbody>
+<tr><td>Beginning headcount — 1 Jan</td><td>12.0</td><td>12.0</td><td>—</td></tr>
+<tr class="sub"><td>+ Starts</td><td>17.0</td><td>13.0</td><td class="unfav">(4.0)</td></tr>
+<tr class="sub"><td>− Attrition</td><td>(1.9)</td><td>(3.0)</td><td class="unfav">(1.1)</td></tr>
+<tr class="total"><td>= Ending headcount — 30 Jun</td><td>27.1</td><td>22.0</td><td class="unfav">(5.1)</td></tr>
+<tr class="memo"><td>Memo: net adds</td><td>15.1</td><td>10.0</td><td>(5.1)</td></tr>
+<tr class="memo"><td>Memo: open requisitions at 30 Jun</td><td>—</td><td>7</td><td>—</td></tr>
+<tr class="memo"><td>Memo: annualized attrition</td><td>20.2%</td><td>35.6%</td><td>+15.4 pts</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rf-note">Plan attrition is carried in FTE because a planner budgets an attrition <em>rate</em>, not whole bodies; actuals are whole separations. On an org this size a single separation moves the annualized rate roughly six points, so the three-versus-two count is the signal — the percentage is directional only.</p>
+
+<div class="wf-frame">
+<svg viewBox="0 0 720 260" role="img" aria-label="Headcount roll forward waterfall: 12 heads at 1 January, plus 13 starts, less 3 separations, equals 22 heads at 30 June, against a plan of 27.1">
+  <!-- gridlines + y axis -->
+  <g stroke="#EAEDED" stroke-width="1">
+    <line x1="52" y1="30.0" x2="700" y2="30.0"/>
+    <line x1="52" y1="93.3" x2="700" y2="93.3"/>
+    <line x1="52" y1="156.7" x2="700" y2="156.7"/>
+  </g>
+  <g fill="#8A8D8F" font-size="11" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="end">
+    <text x="44" y="34.0">30</text>
+    <text x="44" y="97.3">20</text>
+    <text x="44" y="160.7">10</text>
+    <text x="44" y="224">0</text>
+  </g>
+  <line x1="52" y1="220" x2="700" y2="220" stroke="#565959" stroke-width="1.5"/>
+
+  <!-- plan marker -->
+  <line x1="52" y1="48.6" x2="700" y2="48.6" stroke="#B12704" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="700" y="41.6" fill="#B12704" font-size="11.5" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="end">Plan 27.1</text>
+
+  <!-- connectors -->
+  <g stroke="#8A8D8F" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="180" y1="144.0" x2="230" y2="144.0"/>
+    <line x1="340" y1="61.7" x2="390" y2="61.7"/>
+    <line x1="500" y1="80.7" x2="550" y2="80.7"/>
+  </g>
+
+  <!-- bars -->
+  <rect x="70"  y="144.0"    width="110" height="76.0"       fill="#232F3E"/>
+  <rect x="230" y="61.7"    width="110" height="82.3"     fill="#067D62"/>
+  <rect x="390" y="61.7"    width="110" height="19.0"     fill="#FF9900"/>
+  <rect x="550" y="80.7"    width="110" height="139.3"       fill="#232F3E"/>
+
+  <!-- value labels -->
+  <g font-size="14" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <text x="125" y="135.0" fill="#232F3E">12</text>
+    <text x="285" y="52.7" fill="#067D62">+13</text>
+    <text x="445" y="52.7" fill="#E88A00">−3</text>
+    <text x="605" y="71.7" fill="#232F3E">22</text>
+  </g>
+  <!-- category labels -->
+  <g font-size="11.5" font-family="-apple-system,Segoe UI,Arial,sans-serif" fill="#565959" text-anchor="middle">
+    <text x="125" y="238">Beginning HC</text><text x="125" y="252">1 Jan</text>
+    <text x="285" y="238">Starts</text><text x="285" y="252">17 planned</text>
+    <text x="445" y="238">Attrition</text><text x="445" y="252">1.9 planned</text>
+    <text x="605" y="238">Ending HC</text><text x="605" y="252">30 Jun</text>
+  </g>
+</svg>
+<div class="chart-caption">Headcount roll forward, H1 2025 — actual bridge against the approved plan of 27.1 heads</div>
+</div>
+
+<p>The org hired 13 people and netted 10. It finished the half <strong>5.1 heads below plan</strong> — not because hiring stopped, but because reqs took longer to fill than the plan assumed and attrition ran ahead of the rate budgeted. Driver &amp; Partner Support, the most frontline function, carries two of the three separations and three of the seven open reqs on its own: it hired four and netted two, so at its current attrition it needs roughly <strong>two hires for every net add</strong>. A req count set off net adds will under-deliver that function every cycle.</p>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M12 2v20"/><path d="M17 6.5c0-2-2.2-3-5-3s-5 .9-5 2.8 2.4 2.6 5 3.2 5.4 1.3 5.4 3.4-2.4 3.3-5.4 3.3-5.2-1.1-5.2-3"/></svg></div><div class="section-label">Stop 05 · Employee cost</div></div>
+<div class="section-title">Employee cost bridge — <span class="accent">same math</span>, different driver</div>
+<p>Employee cost is average headcount × fully-loaded cost per head, so it decomposes exactly like package cost does — swap volume for heads and rate per package for cost per head, and the bridge is the same three terms.</p>
+
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num">$1.02M</div><div class="stat-label">H1 Plan Employee Cost</div></div>
+<div class="stat-box"><div class="stat-num pos">−8.2%</div><div class="stat-label">Employee Cost Variance</div></div>
+<div class="stat-box"><div class="stat-num">+4.9%</div><div class="stat-label">Cost per Head vs. Plan</div></div>
+</div>
+
+<ul class="bridge-list">
+<li>
+<span class="label">Headcount effect</span>
+<span class="bar-bg"><span class="bar fav" style="width:31%"></span></span>
+<span class="val fav">−$127,921</span>
+</li>
+<li>
+<span class="label">Rate effect</span>
+<span class="bar-bg"><span class="bar unfav" style="width:12%"></span></span>
+<span class="val unfav">+$50,391</span>
+</li>
+<li>
+<span class="label">Interaction effect</span>
+<span class="bar-bg"><span class="bar fav" style="width:1.5%"></span></span>
+<span class="val fav">−$6,330</span>
+</li>
+</ul>
+
+<p>Labor came in <strong>$83,860 favorable</strong>, and none of it is a saving. The whole of it is the headcount gap — roles that were budgeted but never filled — partially offset by an unfavorable rate effect: cost per head ran <strong>4.9% above plan</strong> at $9,252 a month, because reqs were being filled a level higher than budgeted and market comp moved after the plan was locked. That rate gap is the durable half; it applies to every head added from here.</p>
+
+<div class="callout">
+<div class="callout-title">Watch item · Open req run-rate exposure</div>
+The seven reqs still open at 30 June carry <strong>$61,600 a month</strong> of run rate the org has already committed to but is not yet paying — roughly <strong>$370K over a comparable half-year</strong>, against the $84K of favorable variance booked in H1. Filling the plan does not just close the headcount gap; it reverses the variance and then some. This belongs in the H2 forecast as a step-up, not as a Q3 surprise.
+</div>
+
+<p>Headcount only means something per unit of work delivered, so the last check is productivity: the org ran <strong>12.6% under plan headcount while volume ran 15.2% under plan</strong>, leaving packages per head essentially flat at 40,192 against a plan of 41,438 — a 3.0% miss. Being understaffed did not make the org more productive; the network was simply smaller than planned. Support labor is the second-largest line in cost to serve and it moved the wrong way:</p>
+
+<div class="rf-wrap">
+<table class="rf-table">
+<thead><tr><th>Cost to serve, per package</th><th>Plan</th><th>Actual</th><th>Variance</th></tr></thead>
+<tbody>
+<tr><td>Hub partner payout</td><td>$2.850</td><td>$2.898</td><td class="unfav">+$0.048</td></tr>
+<tr><td>Support labor</td><td>$1.277</td><td>$1.381</td><td class="unfav">+$0.104</td></tr>
+<tr class="total"><td>= Total cost to serve</td><td>$4.127</td><td>$4.279</td><td class="unfav">+$0.152</td></tr>
+<tr class="memo"><td>Memo: labor share of total</td><td>30.9%</td><td>32.3%</td><td>+1.4 pts</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rf-note">Support labor is heavy per package at this stage of the network by design — the org is staffed ahead of hub onboarding — but at a flat 40,192 packages per head the program is not yet earning operating leverage from scale, which is the assumption the H2 hiring plan rests on.</p>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M4 4 h16 v4 H4 z M6 8 v12 h12 V8 M10 12 h4"/></svg></div><div class="section-label">Stop 06 · SQL</div></div>
 <div class="section-title">Bridge calculation, <span class="accent">in query</span></div>
 <p>The full decomposition runs as a single aggregation query against the weekly plan/actual table — no spreadsheet manipulation required.</p>
 <div class="code-block">
@@ -230,11 +415,28 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
 <span class="kw">GROUP BY</span> week_num<br>
 <span class="kw">ORDER BY</span> week_num;
 </div>
-<p>Six queries in total cover the plan/actual trend, the bridge, worst-variance hubs, churned-hub impact, regional rate drift, and new-hub ramp performance against plan.</p>
+<p>The labor bridge is the same query shape against the headcount roll forward — cost is headcount &times; cost per head, so the decomposition is identical:</p>
+<div class="code-block">
+<span class="cm">-- Headcount Effect = (Actual HC - Plan HC) * Plan cost/head</span><br>
+<span class="cm">-- Rate Effect      = (Actual rate - Plan rate) * Plan HC</span><br>
+<span class="kw">WITH</span> monthly <span class="kw">AS</span> (<br>
+&nbsp;&nbsp;<span class="kw">SELECT</span> month,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">SUM</span>(plan_avg_hc) <span class="kw">AS</span> plan_hc,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">SUM</span>(actual_avg_hc) <span class="kw">AS</span> actual_hc,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">SUM</span>(plan_employee_cost) <span class="kw">AS</span> plan_cost,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">SUM</span>(actual_employee_cost) <span class="kw">AS</span> actual_cost<br>
+&nbsp;&nbsp;<span class="kw">FROM</span> headcount_rollforward <span class="kw">GROUP BY</span> month)<br>
+<span class="kw">SELECT</span> month,<br>
+&nbsp;&nbsp;(actual_hc - plan_hc) * (plan_cost / plan_hc) <span class="kw">AS</span> headcount_effect,<br>
+&nbsp;&nbsp;(actual_cost / actual_hc - plan_cost / plan_hc) * plan_hc <span class="kw">AS</span> rate_effect,<br>
+&nbsp;&nbsp;actual_cost - plan_cost <span class="kw">AS</span> total_variance<br>
+<span class="kw">FROM</span> monthly <span class="kw">ORDER BY</span> month;
+</div>
+<p>Twelve queries in total — six on the package cost side (plan/actual trend, the bridge, worst-variance hubs, churned-hub impact, regional rate drift, new-hub ramp) and six on the labor side (roll forward, employee cost bridge, hiring treadmill, plan attainment by function, open req exposure, and packages per head joined back to the volume model).</p>
 </section>
 
 <section>
-<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M5 13 l4 4 L19 7"/></svg></div><div class="section-label">Stop 05 · Output</div></div>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M5 13 l4 4 L19 7"/></svg></div><div class="section-label">Stop 07 · Output</div></div>
 <div class="section-title">Action plan, <span class="accent">written for the business</span></div>
 <div class="action-list">
 <div class="action-item">
@@ -249,6 +451,14 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
 <div class="action-box"></div>
 <p>Deep-dive the top 5 variance hubs individually to determine whether the driver is local labor market conditions, onboarding ramp delays, or a one-off operational disruption.</p>
 </div>
+<div class="action-item">
+<div class="action-box"></div>
+<p>Re-plan the H2 hiring curve off <strong>net adds rather than gross starts</strong>. Driver &amp; Partner Support hired four and netted two; approving reqs against a target ending headcount without pricing in the backfill load under-delivers that function every cycle.</p>
+</div>
+<div class="action-item">
+<div class="action-box"></div>
+<p>Book the $84K favorable labor variance as <strong>timing, not savings</strong>. Carry the seven open reqs into the H2 forecast at their $61.6K monthly run rate, and reset the cost-per-head assumption to the actual $9,252 — the plan rate is 4.9% stale and every future head is priced off it.</p>
+</div>
 </div>
 </section>
 
@@ -256,8 +466,8 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
 <div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M12 2 L4 7 V17 L12 22 L20 17 V7 Z"/><path d="M4 7 L12 12 L20 7 M12 12 V22"/></svg></div><div class="section-label">Final stop · Build</div></div>
 <div class="section-title">Stack &amp; <span class="accent">methodology</span></div>
 <div class="stack-grid">
-<div class="stack-item"><div class="name">Data generation</div><div class="desc">Python / NumPy — 40 hubs, 5 regions, 26 weeks, documented assumptions incl. onboarding ramps &amp; churn</div></div>
-<div class="stack-item"><div class="name">Database</div><div class="desc">SQLite schema, 6 finance queries incl. plan/actual, bridge, ramp &amp; churn analysis</div></div>
+<div class="stack-item"><div class="name">Data generation</div><div class="desc">Python / NumPy — 40 hubs, 5 regions, 26 weeks, plus a 5-function headcount model with a seeded requisition pipeline and attrition hazard</div></div>
+<div class="stack-item"><div class="name">Database</div><div class="desc">SQLite, 12 finance queries — plan/actual, cost bridge, ramp &amp; churn, headcount roll forward, employee cost bridge, productivity</div></div>
 <div class="stack-item"><div class="name">Analysis &amp; output</div><div class="desc">Pandas + Matplotlib — WBR-style chart, written variance summary, action plan</div></div>
 </div>
 
