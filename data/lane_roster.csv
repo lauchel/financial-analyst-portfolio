@@ -1,0 +1,61 @@
+lane_id,region,lane_type,distance_miles,base_loads_per_week,dedicated_committed_loads,demand_factor,committed_tractors
+L200,Midwest,Sort Center to Sort Center,898,32,32,0.9897088843828319,8
+L201,Southwest,Sort Center to Sort Center,190,15,14,0.9983865810349354,4
+L202,West,Sort Center to Delivery Station,820,34,34,0.8332656604807397,9
+L203,Southeast,FC to Sort Center,645,35,29,0.9470777115366648,7
+L204,Southeast,Sort Center to Sort Center,539,30,30,1.0854676852960548,8
+L205,Southwest,FC to Sort Center,766,30,17,0.9905149872180099,5
+L206,Northeast,Sort Center to Sort Center,884,17,10,1.0093212525972954,3
+L207,West,FC to Sort Center,559,31,18,0.9665675817309377,5
+L208,West,Sort Center to Delivery Station,244,10,6,1.132775520903423,2
+L209,Midwest,FC to Sort Center,717,28,19,0.9975306547899981,5
+L210,Southeast,Sort Center to Delivery Station,350,39,26,0.7469521976645628,7
+L211,Southeast,FC to Sort Center,347,40,34,0.9204116566954336,9
+L212,Southeast,Sort Center to Delivery Station,322,16,9,0.7735883901857721,3
+L213,Midwest,Sort Center to Delivery Station,326,17,14,0.68,4
+L214,Midwest,FC to Sort Center,853,28,18,0.9390367347761841,5
+L215,Midwest,Sort Center to Delivery Station,448,20,18,1.1533593827618132,5
+L216,Southwest,Sort Center to Delivery Station,258,32,18,1.0054187892050181,5
+L217,West,Sort Center to Delivery Station,312,13,9,0.8651572436484274,3
+L218,Midwest,Sort Center to Sort Center,472,12,12,0.8918195151567214,3
+L219,Southwest,FC to Sort Center,436,7,5,1.130020521478751,2
+L220,Northeast,FC to Sort Center,409,22,21,1.0181270616908233,5
+L221,Northeast,Sort Center to Delivery Station,881,13,11,1.0055199127796366,3
+L222,Midwest,Sort Center to Sort Center,821,16,13,0.9938518942836234,4
+L223,Northeast,FC to Sort Center,604,38,25,1.004416030078865,6
+L224,Northeast,Sort Center to Delivery Station,909,35,29,1.0926216493985368,7
+L225,Midwest,Sort Center to Sort Center,431,36,21,1.0635452391959488,5
+L226,Midwest,Sort Center to Sort Center,281,27,26,1.024806040502817,7
+L227,Southwest,FC to Sort Center,380,10,10,0.8800701388771488,3
+L228,Midwest,Sort Center to Sort Center,246,32,31,1.0587775079646187,8
+L229,Midwest,FC to Sort Center,884,27,16,0.9213115860308632,4
+L230,Midwest,FC to Sort Center,342,38,28,1.125792252728555,7
+L231,Southeast,Sort Center to Delivery Station,508,23,16,0.8538291555017253,4
+L232,Northeast,Sort Center to Sort Center,329,12,7,0.9841735877283073,2
+L233,Northeast,Sort Center to Sort Center,905,27,23,0.9991537970765039,6
+L234,West,FC to Sort Center,296,22,21,0.8476657616759242,5
+L235,Northeast,Sort Center to Delivery Station,561,29,21,1.198026739043495,5
+L236,Southeast,FC to Sort Center,883,19,18,1.1679467782348485,5
+L237,Northeast,FC to Sort Center,565,17,16,0.9466878674149555,4
+L238,West,FC to Sort Center,845,10,6,1.0887479340399202,2
+L239,Northeast,FC to Sort Center,843,40,37,1.0435477480120743,9
+L240,Southeast,Sort Center to Delivery Station,748,33,33,0.6994406617152953,8
+L241,Southwest,Sort Center to Delivery Station,729,22,14,1.028795771871923,4
+L242,Midwest,Sort Center to Sort Center,606,14,11,0.9929454308191764,3
+L243,West,Sort Center to Sort Center,609,28,24,1.009569995649571,6
+L244,West,Sort Center to Delivery Station,795,20,17,0.8761593842198745,5
+L245,West,FC to Sort Center,495,28,17,0.9690250896846534,5
+L246,Northeast,Sort Center to Sort Center,879,9,8,0.9795002422110358,2
+L247,Midwest,Sort Center to Delivery Station,829,12,10,1.1366308349794167,3
+L248,Midwest,FC to Sort Center,457,32,31,1.0384591119449667,8
+L249,Southwest,Sort Center to Sort Center,484,8,7,0.9993611715266937,2
+L250,Southeast,Sort Center to Delivery Station,708,30,22,1.1758315497597582,6
+L251,Midwest,Sort Center to Delivery Station,862,20,18,0.9361464880771806,5
+L252,Northeast,FC to Sort Center,251,6,5,0.9552155149393308,2
+L253,Southeast,Sort Center to Delivery Station,230,33,33,0.7910731736960082,8
+L254,Southeast,FC to Sort Center,363,31,20,1.1804471723226153,5
+L255,Northeast,Sort Center to Delivery Station,498,35,20,1.1108982223423594,5
+L256,West,Sort Center to Delivery Station,300,38,33,1.1054375251188464,8
+L257,Southeast,FC to Sort Center,564,32,21,1.0769233213413978,5
+L258,Southwest,Sort Center to Sort Center,580,36,30,1.01266708758132,8
+L259,Midwest,Sort Center to Delivery Station,883,10,10,1.0247812280059678,3
