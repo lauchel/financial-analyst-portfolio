@@ -54,6 +54,7 @@ nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 3rem
 .tag-real{background:#EAF5EE;color:#1A6B3A}
 .tag-amazon{background:#232F3E;color:#FF9900}
 .tag-synth{background:#EDEEF7;color:#3A3F8C}
+.tag-real{background:#E9F6F1;color:#067D62}
 .proj-title{font-size:22px;font-weight:normal;margin-bottom:0.5rem;color:var(--text)}
 .proj-desc{font-size:13px;color:var(--text-mid);line-height:1.65;max-width:580px;font-family:-apple-system,sans-serif}
 .proj-source{font-size:12px;color:var(--text-light);font-family:-apple-system,sans-serif;margin-top:1rem;letter-spacing:0.05em}
@@ -221,7 +222,7 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
     <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
   </a>
 
-  <a href="amazon-books-consolidation-model.html" class="project-item">
+  <a href="amazon_books_consolidation_model.html" class="project-item">
     <div>
       <div class="proj-meta">
         <span class="proj-num">08</span>
@@ -242,11 +243,41 @@ nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
         <span class="proj-num">09</span>
         <span class="proj-tag tag-amazon">SQL · Variance Bridge</span>
         <span class="proj-tag tag-synth">Synthetic data</span>
-        <span class="proj-tag tag-grey">Python · Matplotlib</span>
+        <span class="proj-tag tag-grey">Headcount Roll Forward</span>
       </div>
       <div class="proj-title">Amazon Hub Delivery — Variance Bridge Analysis</div>
-      <div class="proj-desc">Weekly plan-vs-actual cost tracking across a 40-hub delivery network, decomposed into volume and rate effects using the standard FP&A bridge method. Includes a SQL schema and query set, a Python pipeline generating WBR-style charts, and a written variance summary with recommended action plan.</div>
+      <div class="proj-desc">Weekly plan-vs-actual tracking across a 40-hub delivery network covering both cost lines: package cost decomposed into volume and rate effects, and a monthly headcount roll forward — starts, attrition and open requisitions — feeding an employee cost line that bridges on the same math. Twelve SQL queries, a documented Python data generator, and a written variance summary with action plan.</div>
       <div class="proj-source">Synthetic dataset modeled on Amazon Hub Delivery job posting figures</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="ops-finance-close-cadence.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">10</span>
+        <span class="proj-tag tag-amazon">Planning &amp; Forecasting Cycle</span>
+        <span class="proj-tag tag-real">Real public data</span>
+        <span class="proj-tag tag-grey">Python · SEC XBRL · BLS</span>
+      </div>
+      <div class="proj-title">Operations Finance — Monthly Close &amp; Forecast Cadence</div>
+      <div class="proj-desc">A recurring FP&amp;A operating rhythm built as software: pull actuals from SEC XBRL filings, run six tie-out controls, refresh a rolling forecast, and score past forecasts on bias and accuracy. Uses the guidance ranges the company publishes each quarter as a real, dated plan of record to run variance against. Includes a control that grades its own assurance and reports where it cannot prove anything, an out-of-sample backtest, an SOP and 34 tests.</div>
+      <div class="proj-source">Real data — Amazon SEC filings, published quarterly guidance, and BLS labour market series</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="transportation-linehaul-cost.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">11</span>
+        <span class="proj-tag tag-amazon">Transportation Cost Analysis</span>
+        <span class="proj-tag tag-synth">Synthetic data</span>
+        <span class="proj-tag tag-grey">SQL · Fuel Surcharge Audit</span>
+      </div>
+      <div class="proj-title">Middle Mile Linehaul — Cost per Mile vs. Cost per Package</div>
+      <div class="proj-desc">A 60-lane over-the-road linehaul network across 26 weeks, decomposed into loaded miles, empty miles, base rate, fuel and carrier mix. The network came in 3.0% over plan on cost per mile and 10.7% over on cost per package — it ran more loads, drove more miles, and moved fewer packages. Separates the fuel surcharge from the negotiated rate, prices the fixed dedicated commitment against spot overflow, and recomputes every fuel surcharge line against the contractual formula.</div>
+      <div class="proj-source">Synthetic dataset built on published truckload economics and standard fuel surcharge mechanics</div>
     </div>
     <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
   </a>

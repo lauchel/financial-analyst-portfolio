@@ -10,6 +10,8 @@ financials. This dataset is constructed to be *realistic* based on:
 Assumptions are documented inline. Random seed is fixed for reproducibility.
 """
 
+import os
+
 import numpy as np
 import pandas as pd
 from datetime import date, timedelta
@@ -92,8 +94,10 @@ for _, hub in hubs.iterrows():
         })
 
 df = pd.DataFrame(records)
-df.to_csv("/home/claude/hub-delivery-variance/data/hub_delivery_weekly.csv", index=False)
-hubs.to_csv("/home/claude/hub-delivery-variance/data/hub_roster.csv", index=False)
+OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+os.makedirs(OUT_DIR, exist_ok=True)
+df.to_csv(os.path.join(OUT_DIR, "hub_delivery_weekly.csv"), index=False)
+hubs.to_csv(os.path.join(OUT_DIR, "hub_roster.csv"), index=False)
 
 print(f"Rows: {len(df)}, Hubs: {df.hub_id.nunique()}, Weeks: {df.week_num.max()}")
 print(df.head())

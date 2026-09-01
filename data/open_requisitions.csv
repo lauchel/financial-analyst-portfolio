@@ -1,0 +1,8 @@
+req_id,function,opened_month,status,months_open,planned_monthly_cost,annualized_cost
+REQ-2001,Partner Onboarding,2025-06,Open,1,7400,88800
+REQ-2002,Driver & Partner Support,2025-06,Open,1,6100,73200
+REQ-2003,Driver & Partner Support,2025-05,Open,2,6100,73200
+REQ-2004,Driver & Partner Support,2025-04,Open,3,6100,73200
+REQ-2005,Field Operations Mgmt,2025-06,Open,1,11800,141600
+REQ-2006,Finance & Analytics,2025-06,Open,1,10900,130800
+REQ-2007,Program & Tech,2025-06,Open,1,13200,158400

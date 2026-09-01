@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operations Finance — Close &amp; Forecast Cadence | Rachel Lau</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#131A22;--navy-2:#232F3E;--navy-3:#37475A;
+--orange:#FF9900;--orange-dark:#E88A00;--orange-light:#FFA41C;
+--cream:#FAF7F4;--smoke:#EAEDED;--smoke-dark:#DDD9D0;
+--text:#0F1111;--text-mid:#565959;--text-light:#8A8D8F;
+--border:#D5D9D9;--white:#FFFFFF;
+--green:#067D62;--green-bg:#E9F6F1;
+--red:#B12704;--red-bg:#FDEDEA;
+--blue:#2B5C8A;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--cream);color:var(--text);line-height:1.65;font-size:15px}
+
+nav{background:var(--navy);padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--orange)}
+.nav-name{font-size:14px;font-weight:600;letter-spacing:0.04em;color:var(--white)}
+.nav-links{display:flex;gap:1.75rem}
+.nav-links a{font-size:12px;color:var(--smoke);text-decoration:none;letter-spacing:0.06em;transition:color 0.15s}
+.nav-links a:hover{color:var(--orange-light)}
+
+.route-strip{background:var(--navy-2);height:4px;position:relative;overflow:hidden}
+.route-strip::before{content:'';position:absolute;top:50%;left:0;right:0;height:2px;background-image:linear-gradient(90deg,var(--orange) 0 10px,transparent 10px 20px);background-size:20px 2px;transform:translateY(-50%)}
+
+.p-hero{background:var(--navy);padding:4rem 4rem 3rem;position:relative;overflow:hidden}
+.p-hero-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+.p-eyebrow{font-family:'SF Mono',Consolas,monospace;font-size:11px;letter-spacing:0.08em;color:var(--orange-light);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.p-eyebrow::before{content:'';width:8px;height:8px;background:var(--orange);border-radius:50%;display:inline-block}
+.p-title{font-size:34px;font-weight:700;line-height:1.25;color:var(--white);letter-spacing:-0.01em;margin-bottom:1.1rem}
+.p-title .accent{color:var(--orange-light)}
+.p-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
+.p-tag{border-radius:3px;padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:0.03em;background:var(--navy-3);color:var(--smoke);border:1px solid rgba(255,255,255,0.1)}
+.p-summary{font-size:15px;color:var(--smoke);line-height:1.7;max-width:520px}
+
+.merge-scene{position:relative;height:170px}
+.merge-scene svg{width:100%;height:100%}
+.flow{stroke-dasharray:5 7;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+
+.disclosure{background:var(--smoke);border:1px solid var(--border);border-left:4px solid var(--orange);padding:1rem 1.5rem;margin:1.75rem auto 0;max-width:960px;font-size:13px;color:var(--text-mid);line-height:1.7}
+.disclosure strong{color:var(--text)}
+
+.content{max-width:960px;margin:0 auto;padding:3rem 4rem}
+.stop{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.stop-pin{width:26px;height:26px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stop-pin svg{width:14px;height:14px}
+.section-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-light);font-weight:600}
+.section-title{font-size:24px;font-weight:700;color:var(--text)}
+.section-title .accent{color:var(--orange-dark)}
+.content p{color:var(--text-mid);margin-bottom:1.1rem;max-width:680px;font-size:14.5px}
+.content section{margin-bottom:3rem;position:relative;padding-left:13px;border-left:2px dashed var(--smoke-dark)}
+.content section:last-child{border-left:2px dashed transparent}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
+.stat-row.four{grid-template-columns:repeat(4,1fr)}
+.stat-box{background:var(--white);border:1px solid var(--border);border-top:3px solid var(--orange);padding:1.25rem;text-align:center;border-radius:2px}
+.stat-num{font-size:23px;font-weight:700;color:var(--navy-2)}
+.stat-num.pos{color:var(--green)}
+.stat-num.neg{color:var(--red)}
+.stat-label{font-size:11px;letter-spacing:0.03em;text-transform:uppercase;color:var(--text-light);margin-top:6px;line-height:1.45}
+
+.chart-frame{background:var(--white);border:1px solid var(--border);padding:1.25rem 1rem 0.75rem;margin:1.5rem 0;position:relative}
+.chart-frame::before{content:attr(data-tag);position:absolute;top:-10px;right:16px;background:var(--navy-2);color:var(--white);font-size:10px;font-weight:700;letter-spacing:0.05em;padding:2px 8px;border-radius:2px}
+.chart-frame svg{width:100%;height:auto;display:block}
+.chart-caption{font-size:12px;color:var(--text-light);margin-top:0.75rem;text-align:center}
+
+.bridge-list{list-style:none;margin:1.5rem 0}
+.bridge-list li{display:grid;grid-template-columns:190px 1fr auto;gap:1rem;align-items:center;padding:0.85rem 0;border-bottom:1px solid var(--border);font-size:13px}
+.bridge-list li.net{border-bottom:none;border-top:2px solid var(--navy-2);background:var(--smoke)}
+.bridge-list .label{color:var(--text);font-weight:600}
+.bridge-list .label small{display:block;font-weight:400;color:var(--text-light);font-size:11.5px;line-height:1.45}
+.bridge-list .bar-bg{background:var(--smoke);height:8px;border-radius:2px;position:relative}
+.bridge-list li.net .bar-bg{background:var(--smoke-dark)}
+.bridge-list .bar{height:8px;border-radius:2px;position:absolute;top:0}
+.bridge-list .bar.fav{background:var(--green);right:50%}
+.bridge-list .bar.unfav{background:var(--orange);left:50%}
+.bridge-list .val{font-weight:700;text-align:right;min-width:96px;font-variant-numeric:tabular-nums}
+.bridge-list .val.fav{color:var(--green)}
+.bridge-list .val.unfav{color:var(--orange-dark)}
+
+.rf-wrap{overflow-x:auto;margin:1.5rem 0}
+.rf-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--white);border:1px solid var(--border);min-width:520px}
+.rf-table th{background:var(--navy-2);color:var(--white);font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;padding:0.7rem 0.9rem;text-align:right;white-space:nowrap}
+.rf-table th:first-child{text-align:left}
+.rf-table td{padding:0.6rem 0.9rem;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums;color:var(--text-mid);white-space:nowrap}
+.rf-table td:first-child{text-align:left;color:var(--text);white-space:normal}
+.rf-table tr.sub td:first-child{padding-left:1.6rem}
+.rf-table tr.total td{font-weight:700;color:var(--text);background:var(--smoke);border-top:2px solid var(--navy-2)}
+.rf-table tr.memo td{font-size:12px;color:var(--text-light);background:var(--cream)}
+.rf-table tr.flag td{background:var(--green-bg)}
+.rf-table .fav{color:var(--green);font-weight:600}
+.rf-table .unfav{color:var(--red);font-weight:600}
+.rf-table .note{font-size:11.5px;color:var(--text-light);text-align:left;white-space:normal;min-width:200px}
+.rf-note{font-size:12px;color:var(--text-light);margin-top:-0.5rem;margin-bottom:1.5rem;line-height:1.6;max-width:680px}
+
+.comp-list{margin:1.5rem 0;background:var(--white);border:1px solid var(--border);padding:0.4rem 1.1rem}
+.comp-row{display:grid;grid-template-columns:120px 92px 1fr 84px;gap:0.9rem;align-items:center;padding:0.7rem 0;border-bottom:1px solid var(--border);font-size:13px}
+.comp-row:last-child{border-bottom:none}
+.comp-row.head{font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);font-weight:700}
+.comp-row.consol{border-top:2px solid var(--navy-2);font-weight:700;color:var(--text)}
+.comp-name{font-weight:600;color:var(--text)}
+.comp-hc{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-mid)}
+.comp-bar-bg{height:20px;position:relative;background:linear-gradient(90deg,transparent 0 calc(50% - 1px),var(--smoke-dark) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px) 100%)}
+.comp-bar{position:absolute;top:4px;height:12px;border-radius:2px}
+.comp-bar.pos{background:var(--orange);left:50%}
+.comp-bar.neg{background:var(--green);right:50%}
+.comp-val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.comp-val.pos{color:var(--orange-dark)}
+.comp-val.neg{color:var(--green)}
+
+.callout{background:var(--red-bg);border:1px solid var(--border);border-left:4px solid var(--red);padding:1.1rem 1.4rem;margin:1.5rem 0;font-size:13.5px;color:var(--text-mid);line-height:1.7;max-width:680px}
+.callout.good{background:var(--green-bg);border-left-color:var(--green)}
+.callout-title{font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:5px}
+.callout.good .callout-title{color:var(--green)}
+.callout strong{color:var(--text)}
+
+.action-list{margin:1.5rem 0}
+.action-item{display:flex;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--border)}
+.action-item:last-child{border-bottom:1px solid var(--border)}
+.action-box{width:22px;height:22px;border:2px solid var(--navy-2);border-radius:3px;flex-shrink:0;margin-top:2px}
+.action-item p{margin:0;font-size:14px;color:var(--text-mid)}
+
+.code-block{background:var(--navy);color:var(--smoke);padding:1.5rem;border-radius:3px;font-family:'SF Mono',Consolas,monospace;font-size:12.5px;line-height:1.7;overflow-x:auto;margin:1.5rem 0;border-left:4px solid var(--orange)}
+.code-block .cm{color:#7A8794}
+.code-block .kw{color:var(--orange-light)}
+
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:1.5rem 0}
+.stack-item{background:var(--white);padding:1.1rem}
+.stack-item .name{font-size:13.5px;font-weight:700;color:var(--navy-2);margin-bottom:4px}
+.stack-item .desc{font-size:12px;color:var(--text-light)}
+
+.xref{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--navy-2);padding:1.1rem 1.4rem;margin:1.5rem 0;font-size:13.5px;color:var(--text-mid);line-height:1.7;max-width:680px}
+.xref a{color:var(--orange-dark);font-weight:600;text-decoration:none}
+.xref a:hover{text-decoration:underline}
+
+.cycle-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);margin:1.5rem 0;border:1px solid var(--border)}
+.cycle-step{background:var(--white);padding:1rem 0.9rem}
+.cycle-day{font-family:'SF Mono',Consolas,monospace;font-size:10.5px;letter-spacing:0.06em;color:var(--orange-dark);font-weight:700}
+.cycle-cmd{font-family:'SF Mono',Consolas,monospace;font-size:12.5px;font-weight:700;color:var(--navy-2);margin:5px 0 4px}
+.cycle-desc{font-size:11.5px;color:var(--text-light);line-height:1.5}
+.grade-list{margin:1.5rem 0;background:var(--white);border:1px solid var(--border)}
+.grade-row{display:grid;grid-template-columns:130px 1fr;gap:1rem;padding:0.9rem 1.1rem;border-bottom:1px solid var(--border);font-size:13.5px}
+.grade-row:last-child{border-bottom:none}
+.grade-tag{font-family:'SF Mono',Consolas,monospace;font-size:11.5px;font-weight:700;align-self:start;padding:3px 8px;border-radius:3px;text-align:center}
+.grade-tag.ok{background:var(--green-bg);color:var(--green)}
+.grade-tag.mid{background:#FFF4E0;color:var(--orange-dark)}
+.grade-tag.gap{background:var(--red-bg);color:var(--red)}
+.grade-row p{margin:0;font-size:13.5px;color:var(--text-mid)}
+.repo-cta{background:var(--navy);padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;border-radius:3px}
+.repo-cta .cta-title{font-size:15px;color:var(--white);font-weight:600;margin-bottom:2px}
+.repo-cta .cta-sub{font-size:12px;color:var(--smoke)}
+.repo-cta a{background:var(--orange);color:var(--navy);text-decoration:none;padding:11px 24px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;transition:background 0.15s}
+.repo-cta a:hover{background:var(--orange-light)}
+
+footer{background:var(--navy-2);padding:1.75rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer p{font-size:12px;color:var(--smoke);letter-spacing:0.03em}
+footer a{font-size:12px;color:var(--orange-light);text-decoration:none}
+
+@media(max-width:768px){
+.p-hero-inner{grid-template-columns:1fr}
+.merge-scene{height:130px}
+.p-hero,.content{padding:2.5rem 1.5rem}
+nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
+.stat-row,.stat-row.four{grid-template-columns:1fr 1fr}
+.stack-grid{grid-template-columns:1fr}
+.bridge-list li{grid-template-columns:1fr;gap:0.4rem}
+.bridge-list .val{text-align:left}
+.comp-row{grid-template-columns:1fr 84px;gap:0.4rem 0.9rem}
+.comp-bar-bg{display:none}
+.rf-table{font-size:12px}
+.p-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-name">Rachel Lau &nbsp;|&nbsp; FP&amp;A</div>
+<div class="nav-links">
+<a href="index.html#projects">← All Projects</a>
+<a href="https://github.com/lauchel/financial-analyst-portfolio" target="_blank">GitHub</a>
+</div>
+</nav>
+<div class="route-strip"></div>
+
+<div class="p-hero">
+<div class="p-hero-inner">
+<div>
+<div class="p-eyebrow">MONTHLY CADENCE &#183; REAL PUBLIC DATA</div>
+<h1 class="p-title">Operations Finance<br><span class="accent">Close &amp; Forecast</span> Cadence</h1>
+<div class="p-tags">
+<span class="p-tag">Python · SQL</span>
+<span class="p-tag">SEC XBRL · BLS</span>
+<span class="p-tag">Forecast Accuracy</span>
+<span class="p-tag">Controls</span>
+</div>
+<p class="p-summary">An FP&amp;A operating rhythm built as software: pull the actuals, run the controls, refresh the rolling forecast, score how good the last one was, write the close pack. Built on real public filings rather than invented numbers — and on the guidance ranges the company publishes, which are a genuine plan of record to run variance against.</p>
+</div>
+<div class="merge-scene">
+<svg viewBox="0 0 280 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A repeating monthly cycle: pull, build, controls, forecast, close">
+<circle cx="140" cy="85" r="58" fill="none" stroke="#37475A" stroke-width="1.5" stroke-dasharray="4 6"/>
+<g class="flow" fill="none" stroke="#FF9900" stroke-width="2.5" stroke-linecap="round">
+<path d="M140 27 A58 58 0 1 1 96 44"/>
+</g>
+<polygon points="96,38 96,52 84,45" fill="#FF9900"/>
+<g fill="#131A22" stroke="#FF9900" stroke-width="1.5">
+<circle cx="140" cy="27" r="7"/><circle cx="190" cy="56" r="7"/>
+<circle cx="190" cy="114" r="7"/><circle cx="140" cy="143" r="7"/>
+<circle cx="90" cy="114" r="7"/>
+</g>
+<g fill="#FAF7F4" font-size="8.5" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">
+<text x="140" y="18">pull</text>
+<text x="212" y="59">build</text>
+<text x="216" y="117">controls</text>
+<text x="140" y="160">forecast</text>
+<text x="66" y="117">close</text>
+</g>
+<text x="140" y="82" fill="#FF9900" font-size="10" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">EVERY</text>
+<text x="140" y="95" fill="#FAF7F4" font-size="10" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">MONTH</text>
+</svg>
+</div>
+</div>
+</div>
+
+<div style="padding:0 4rem">
+<div class="disclosure">
+<strong>What this is:</strong> an exercise built to mirror how a central headcount and operating expense FP&amp;A team works, using public filings. I have not worked at Amazon — nothing here is internal Amazon data or an Amazon work product. The company is the subject because its filings and published guidance are public, unusually detailed, and operations-heavy. Unlike the other projects in this portfolio, <strong>the data here is real</strong>, pulled live from primary sources.
+</div>
+</div>
+
+<div class="content">
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><div class="section-label">Stop 01 · The idea</div></div>
+<div class="section-title">A forecast is a <span class="accent">habit</span>, not a file</div>
+<p>Most modelling projects show one model at one point in time. That is not what the work looks like. The work is a cycle that runs every month: the actuals land, you check they are right, you move the forecast, you find out how wrong the last forecast was, and you write it up. The interesting engineering is in making that repeatable.</p>
+<p>So this project is the cycle itself — five commands, one per step, with the controls gating the steps that follow them.</p>
+
+<div class="cycle-grid">
+<div class="cycle-step"><div class="cycle-day">WD+1</div><div class="cycle-cmd">make pull</div><div class="cycle-desc">SEC XBRL company facts and BLS labour series into a local cache</div></div>
+<div class="cycle-step"><div class="cycle-day">WD+1</div><div class="cycle-cmd">make build</div><div class="cycle-desc">Parse filings into a quarterly dataset, with provenance per concept</div></div>
+<div class="cycle-step"><div class="cycle-day">WD+2</div><div class="cycle-cmd">make controls</div><div class="cycle-desc">Six tie-outs. Exits non-zero, so it gates everything downstream</div></div>
+<div class="cycle-step"><div class="cycle-day">WD+3</div><div class="cycle-cmd">make forecast</div><div class="cycle-desc">Roll the forecast, stamp a vintage, replay history for a track record</div></div>
+<div class="cycle-step"><div class="cycle-day">WD+4</div><div class="cycle-cmd">make close</div><div class="cycle-desc">Generate the close pack: controls, variance, accuracy, commentary</div></div>
+</div>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M4 4h16v16H4z M8 9h8 M8 13h8 M8 17h5"/></svg></div><div class="section-label">Stop 02 · The plan</div></div>
+<div class="section-title">Using published <span class="accent">guidance</span> as a plan of record</div>
+<p>Most outside-in analysis compares actuals to what analysts expected. An FP&amp;A team does not do that — it compares actuals to <strong>the plan</strong>, and the plan is management's own number.</p>
+<p>Amazon publishes a guidance range for net sales and operating income with every quarterly release. That range is dated, citable, and issued <em>before</em> the quarter by the people who own the result. Which makes a genuine plan-versus-actual cycle possible from the outside — and lets the pack ask the question that matters:</p>
+
+<div class="callout good">
+<div class="callout-title">The question a range answers that a point estimate cannot</div>
+Not just <strong>did the actual land inside the guided range</strong>, but <strong>where in it</strong>. A company that consistently lands in the top third of its own guidance is guiding conservatively — and that is a planning assumption worth naming out loud rather than quietly absorbing into next cycle's baseline.
+</div>
+
+<p>Guidance is prose in a press release, not a tagged XBRL fact, so it cannot be pulled from the structured API. It lives in a register where every row carries the URL of the document it was read from, a parser proposes the figures so nobody re-keys them, and a control fails the close if any row is unsourced. The parser proposes, the register records, the control enforces — that division is what keeps a plan input defensible.</p>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M12 3v18M3 12h18" opacity="0.3"/><path d="M5 8h6v8H5z M13 6h6v12h-6z"/></svg></div><div class="section-label">Stop 03 · The data</div></div>
+<div class="section-title">Four ways a filing <span class="accent">lies</span> to a naive parser</div>
+<p>The SEC's XBRL API is a faithful record of what companies filed, which is not the same thing as a usable time series. Four problems have to be solved first, and each of them produces a <em>plausible-looking wrong number</em> rather than an error — which is what makes them dangerous.</p>
+
+<div class="rf-wrap">
+<table class="rf-table">
+<thead><tr><th>Trap</th><th class="note">What it does if unhandled</th></tr></thead>
+<tbody>
+<tr><td><strong>Tag drift</strong></td><td class="note">Filers migrate a line item to a new tag. Read one tag and your series silently truncates at the switch — it looks like a healthy shorter history, and quietly corrupts every growth rate computed across the join. Concepts here resolve to <em>every</em> tag they were filed under and stitch them.</td></tr>
+<tr><td><strong>Mixed durations</strong></td><td class="note">A 10-Q files the three-month period and the year-to-date period into the same array. Filtering to ~90-day durations is what separates a quarter from a cumulative figure.</td></tr>
+<tr><td><strong>No standalone Q4</strong></td><td class="note">Q4 is rarely filed on its own and has to be derived as full year minus nine months. Where a quarter is missing, the code refuses to derive and records the gap — a derived figure on an incomplete base is worse than a missing one.</td></tr>
+<tr><td><strong>Restatements</strong></td><td class="note">The same period appears repeatedly as it is restated. Latest filing wins, and the fact that it moved is preserved — "this number changed since we last reported it" is something a close pack should say.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rf-note">Every row carries the accession number it came from, so any figure in the finished pack traces back to a specific filing.</p>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="section-label">Stop 04 · Controls</div></div>
+<div class="section-title">A control that admits what it <span class="accent">cannot prove</span></div>
+<p>One control checks that the four quarters add back to the filed full year. The obvious implementation of that check is worthless, and working out why changed the design.</p>
+<p>Where Q4 is <strong>derived</strong> as full year minus nine months, the four quarters equal the full year <em>by construction</em>. The check cannot fail — including when the underlying annual figure is wrong. Reporting it as a passed control is false comfort. So it grades each year by the assurance actually available:</p>
+
+<div class="grade-list">
+<div class="grade-row"><span class="grade-tag ok">independent</span><p>Q4 was filed in its own right. The sum is a real arithmetic check and can genuinely fail.</p></div>
+<div class="grade-row"><span class="grade-tag mid">cross-checked</span><p>Q4 was derived, but an independent value — read off the earnings release rather than the XBRL facts — agrees with it. This is the multi-source check.</p></div>
+<div class="grade-row"><span class="grade-tag gap">construction</span><p>Q4 was derived and nothing independent was supplied. The year is <em>reported, not asserted</em>. It is a coverage gap, and it is shown as one.</p></div>
+</div>
+
+<p>Closing the gap means reading the Q4 figure off the earnings release into a second-source file — which is what "cross-check against multiple sources" looks like once you make it a control instead of a habit. There is a test for each grade, including one that proves the identity <em>cannot</em> catch a tampered annual figure and that the cross-check can.</p>
+
+<div class="rf-wrap">
+<table class="rf-table">
+<thead><tr><th>Control</th><th class="note">Why it exists</th></tr></thead>
+<tbody>
+<tr><td>C1 · Quarters tie to filed year</td><td class="note">Catches derivation and stitching errors — and reports where it cannot</td></tr>
+<tr><td>C2 · Series is continuous</td><td class="note">A hole in the history silently corrupts any growth rate spanning it</td></tr>
+<tr><td>C3 · Plan figures cite a source</td><td class="note">An unsourced plan number cannot be defended, so it does not get used</td></tr>
+<tr><td>C4 · Bridge terms reconcile</td><td class="note">The decomposition is an identity; if it does not tie, it is wrong</td></tr>
+<tr><td>C5 · No unexplained restatements</td><td class="note">Figures should not move since the last close without someone noticing</td></tr>
+<tr><td>C6 · Components within revenue</td><td class="note">A cost line larger than its parent is a mapping error</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M3 17l5-5 4 3 8-8"/><path d="M20 7v5h-5"/></svg></div><div class="section-label">Stop 05 · Accuracy</div></div>
+<div class="section-title">Scoring the forecast, not just <span class="accent">making</span> one</div>
+<p>A forecast with no track record is an opinion. The pack scores every past vintage against what actually happened, broken out by lead time — because a forecast made one quarter out and one made four quarters out are not the same claim.</p>
+
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num">Bias</div><div class="stat-label">Mean <em>signed</em> error — direction</div></div>
+<div class="stat-box"><div class="stat-num">MAPE</div><div class="stat-label">Mean absolute error — precision</div></div>
+<div class="stat-box"><div class="stat-num">Hit rate</div><div class="stat-label">Landed inside guidance, and where</div></div>
+</div>
+
+<div class="callout">
+<div class="callout-title">Why bias is the one that matters</div>
+Bias gets reported least and matters most. A team can post excellent MAPE and still be <strong>systematically 10% light every single quarter</strong>, which quietly under-resources the entire organisation. Absolute error cannot see that — it treats +10% and −10% as the same result. Bias catches direction, and a persistent bias is a broken assumption, not noise: the correction belongs in the assumption, not in the next review.
+</div>
+
+<p>Waiting a year to acquire a track record is not an option when the question is asked today, so the method is replayed across history — one vintage per quarter, using strictly the data available at the time. The rule that makes that a backtest rather than a curve fit (a vintage at quarter T may only ever see history through T) is enforced in code and asserted in a test, because breaking it is the most common way forecast accuracy gets overstated.</p>
+
+<p>Management judgement goes on the record too: overrides are attributed deltas with a reason and an owner, shown beside the mechanical number, never as an edited cell. An override without a name against it is an untraceable edit.</p>
+</section>
+
+<section style="border-left:2px dashed transparent">
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M12 2L4 7v10l8 5 8-5V7z"/><path d="M4 7l8 5 8-5M12 12v10"/></svg></div><div class="section-label">Final stop · Build</div></div>
+<div class="section-title">Stack &amp; <span class="accent">sources</span></div>
+<div class="stack-grid">
+<div class="stack-item"><div class="name">Pipeline</div><div class="desc">Python — SEC XBRL client with tag discovery and stitching, guidance register with a parser, BLS CES/JOLTS client. Cached, throttled, traceable to accession numbers</div></div>
+<div class="stack-item"><div class="name">Analysis</div><div class="desc">Rolling forecast with vintages and a strict out-of-sample backtest; bias/MAPE/hit-rate by lead time; price-volume and four-way mix bridges</div></div>
+<div class="stack-item"><div class="name">Controls &amp; docs</div><div class="desc">Six graded controls gating the cycle, 34 tests, an SOP written so someone who has never seen the repo can run a close, and a data dictionary</div></div>
+</div>
+
+<div class="rf-wrap">
+<table class="rf-table">
+<thead><tr><th>Source</th><th class="note">Provides</th></tr></thead>
+<tbody>
+<tr><td>SEC XBRL company facts</td><td class="note">Net sales, operating income, cost of sales, fulfillment expense — quarterly, traceable to filings</td></tr>
+<tr><td>Quarterly earnings releases</td><td class="note">Published guidance ranges — the plan of record variance is measured against</td></tr>
+<tr><td>BLS CES and JOLTS</td><td class="note">Warehousing and courier employment, hourly earnings, quits and hires rates — the measured version of the attrition and fill assumptions a headcount plan usually just inherits</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rf-note">When a plan assumes attrition improves and the industry quits rate says otherwise, that is a finding — and it is available before the plan is locked rather than after it misses.</p>
+
+<div class="repo-cta">
+<div>
+<div class="cta-title">Full pipeline, controls &amp; tests</div>
+<div class="cta-sub">Python package · SQL-shaped controls · SOP and data dictionary · 34 tests · <code>make demo</code> runs offline</div>
+</div>
+<a href="https://github.com/lauchel/wwops-finance-cadence" target="_blank">View on GitHub</a>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>Rachel Lau &nbsp;·&nbsp; FP&amp;A Portfolio &nbsp;·&nbsp; 2025</p>
+<a href="https://github.com/lauchel/financial-analyst-portfolio" target="_blank">github.com/lauchel/financial-analyst-portfolio</a>
+</footer>
+</body>
+</html>

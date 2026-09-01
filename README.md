@@ -1,200 +1,187 @@
-# Worldwide Operations Finance — monthly close and forecast cadence
+# Operations Finance — Variance Bridges & Central Headcount Planning
 
-A working FP&A operating rhythm, built as software: pull the actuals, run the
-controls, refresh the rolling forecast, measure how good the last forecast was,
-and write the close pack. One command per step, four steps per cycle.
+Two linked finance analytics projects modeling the work of an Amazon Worldwide Operations
+finance team: **track actuals vs. plan, decompose the variance into the drivers that caused
+it, tie the numbers back to their sources, and hand the business an action plan.**
 
-Built on **real public data** — Amazon's SEC filings, the guidance ranges
-Amazon publishes with each quarterly release, and BLS labour market series.
-Not a spreadsheet of invented numbers.
+One project runs at **program level** (a single delivery network, weekly). The other runs at
+**consolidated level** (six operating lines, monthly) — the view a central headcount and
+operating expense planning team owns.
 
-> **What this is.** An exercise built to mirror how a central headcount and
-> operating expense FP&A team works, using public filings. I have not worked at
-> Amazon; nothing here is internal Amazon data or an Amazon work product. The
-> company is the subject because its filings and guidance are public,
-> unusually detailed, and operations-heavy.
-
----
-
-## Why guidance is the interesting part
-
-Most public-company analysis compares actuals to what analysts expected. That
-is not what an FP&A team does. An FP&A team compares actuals to **the plan**,
-and the plan is management's own number.
-
-Amazon publishes a guidance range for net sales and operating income with
-every quarterly release. That range is a real, dated, citable plan of record —
-issued before the quarter, by the people who own it. Which makes it possible to
-run a genuine plan-versus-actual cycle on a company from the outside:
-
-- Did the actual land inside the range management guided to?
-- **Where** in the range — because a company that consistently lands in the
-  top third is guiding conservatively, and that is a planning assumption worth
-  naming rather than absorbing.
-- How does our own independent forecast score against the same actual?
-
-## What runs each cycle
-
-```bash
-export SEC_USER_AGENT="Your Name your.email@example.com"   # the SEC requires this
-
-make pull        # WD+1  SEC XBRL company facts + BLS series
-make build       # WD+1  parse filings into the analysis dataset
-make controls    # WD+2  tie-outs must clear before anything downstream is trusted
-make forecast    # WD+3  refresh the rolling forecast, stamp a vintage
-make close       # WD+4  write output/close-pack-<period>.md
-```
-
-No network, no setup, no API key — the whole cadence on a bundled fixture:
-
-```bash
-make install && make demo
-```
-
-Full procedure, including who does what and what to do when a control fails:
-**[docs/SOP-monthly-close.md](docs/SOP-monthly-close.md)**.
+> **Data disclosure:** Amazon does not publish Hub Delivery financials, and does not publish
+> headcount, attrition or compensation by business line. **All data here is synthetic**,
+> generated to be realistic based on public information (the >100% YoY network growth cited in
+> Amazon's own job postings, typical last-mile per-package economics, published logistics
+> attrition norms, and standard FP&A plan structures). Every assumption is documented inline in
+> the generation scripts. These are modeling exercises, not real Amazon data.
 
 ---
 
-## The parts that took the work
+## Project 1 — Hub Delivery: variance bridge + headcount roll forward
 
-### Getting a clean quarterly series out of SEC XBRL
+Program-level weekly business review for a 40-hub last-mile delivery network, covering **both**
+cost lines the program carries.
 
-The XBRL API is a faithful record of what was filed, which is not the same as a
-usable time series. Four things break a naive parser, and each produces a
-plausible-looking wrong number rather than an error:
+**Package cost** — 26 weeks of plan vs. actual, decomposed with the standard FP&A bridge:
 
-- **Tag drift.** Filers migrate a line item to a new tag. Reading one tag gives
-  you a series that silently truncates at the migration — it looks like a
-  healthy shorter history, and quietly corrupts every growth rate computed
-  across the join. Concepts here resolve to *every* tag they were filed under
-  and stitch them, higher-priority tag winning on overlap.
-- **Mixed durations.** A 10-Q files the three-month period *and* the
-  year-to-date period into the same array. Filtering to ~90-day durations is
-  what separates a quarter from a cumulative figure.
-- **No standalone Q4.** Q4 is rarely filed on its own; it has to be derived as
-  full year minus nine months. When a quarter is missing, the code refuses to
-  derive and records the gap — a derived figure standing on an incomplete base
-  is worse than a missing one.
-- **Restatements.** The same period appears repeatedly as it is restated. Latest
-  filing wins, and the fact that it moved is preserved, because "this number
-  changed since we last reported it" is something a close pack should say.
+```
+Total Variance = Volume Effect + Rate Effect + Interaction Effect
+Volume Effect  = (Actual Volume − Plan Volume) × Plan Rate
+Rate Effect    = (Actual Rate − Plan Rate) × Plan Volume
+```
 
-Every row carries the accession number it came from, so any figure in the
-finished pack traces back to a specific filing.
+**Employee cost** — a monthly headcount roll forward for the support org behind the network,
+generated from a seeded requisition pipeline (time-to-fill lag, automatic backfill of attrition)
+and bridged on the same math, with headcount substituted for volume:
 
-### A control that admits what it cannot prove
+```
+Beginning HC + Starts − Attrition = Ending HC
+Cost Variance    = Headcount Effect + Rate Effect + Interaction
+Headcount Effect = (Actual HC − Plan HC) × Plan cost/head
+```
 
-Control C1 checks that the four quarters add back to the filed full year. The
-obvious implementation of that check is worthless, and finding out why changed
-the design.
+### Key findings
 
-Where Q4 is **derived** as full year minus nine months, the four quarters equal
-the full year *by construction*. The check cannot fail — including when the
-underlying annual figure is wrong. Reporting it as a passed control is false
-comfort.
+| | Plan | Actual | Variance |
+|---|---|---|---|
+| H1 package cost | $2.27M | $1.96M | −13.8% |
+| Ending headcount (30 Jun) | 27.1 | 22.0 | −5.1 heads (−18.7%) |
+| H1 employee cost | $1,018,346 | $934,485 | −$83,860 (−8.2%) |
+| Cost to serve / package | $4.127 | $4.279 | +$0.152 |
 
-So C1 grades each year by the assurance actually available:
+The package variance is a volume shortfall (−$345K) partly offset by rates running above plan.
+The labor variance is **entirely a hiring lag, not a saving**: the whole −$128K headcount effect
+is roles budgeted but never filled, offset by a +$50K rate effect from filling roles a level
+above plan. Seven requisitions were still open at 30 June carrying **$61.6K/month of committed
+run rate** — roughly $370K over a comparable half-year, against $84K of favorable variance
+booked. Packages per head came in flat at 40,192 vs. a 41,438 plan, so being understaffed
+bought no productivity; the network was simply smaller than planned.
 
-| Grade | Meaning |
-| --- | --- |
-| `independent` | Q4 was filed in its own right — a real arithmetic check that can fail |
-| `cross-checked` | Q4 was derived, but an independent value from the earnings release agrees |
-| `construction` | Q4 was derived and nothing independent was supplied — reported, not asserted |
-
-Construction years are a **coverage gap**, surfaced as such. Closing it means
-reading the Q4 figure off the earnings release into
-`config/independent_actuals.csv` — which is what cross-checking against a second
-source actually looks like when you make it a control instead of a habit.
-
-There is a test for each grade, including one that proves the identity cannot
-catch a tampered annual figure and that the cross-check can.
-
-### Forecast accuracy, not just a forecast
-
-A forecast with no track record is an opinion. The pack scores every past
-vintage against what actually happened, by lead time:
-
-- **Bias** (mean *signed* error) — the measure that matters most and gets
-  reported least. A team can have excellent MAPE and still be systematically
-  10% light every quarter, which quietly under-resources the whole
-  organisation. Absolute error cannot see that; bias can.
-- **MAPE** — precision, ignoring direction.
-- **Guidance hit rate** — did the actual land inside management's published
-  range, and where in it.
-
-Waiting a year to acquire a track record is not an option when the question is
-asked today, so the method is replayed across history, one vintage per quarter,
-using strictly the data available at the time. The rule that makes that a
-backtest rather than a fit — a vintage at quarter T sees only history through T
-— is enforced in code and asserted in a test.
-
-### Management judgement, on the record
-
-Real forecasts carry judgement: a known peak hiring plan, a wage action, a site
-launch. That goes in `config/overrides.csv` as an attributed delta with a
-reason and an owner, never as an edited cell. The pack prints mechanical,
-override and final side by side. An override without a name against it is an
-untraceable edit.
+**Files:** `hub-delivery-variance.html` · `generate_data.py` · `generate_headcount_data.py` ·
+`variance_queries.sql` (6 queries) · `headcount_queries.sql` (6 queries)
 
 ---
 
-## Controls
+## Project 2 — WW Operations: consolidated headcount & employee expense
 
-| ID | Check | Why |
-| --- | --- | --- |
-| C1 | Quarters tie to the filed full year, graded by assurance | Catches derivation and stitching errors — and reports where it cannot |
-| C2 | Quarterly series is continuous | A hole in the history silently corrupts any growth rate spanning it |
-| C3 | Every plan figure cites its source document | An unsourced plan number cannot be defended, so it does not get used |
-| C4 | Bridge terms reconcile to the total | The decomposition is an identity; if it does not tie, it is wrong |
-| C5 | No unexplained restatements since the last close | Figures should not move without someone noticing |
-| C6 | Expense components sit within the revenue they belong to | A component larger than its parent is a mapping error |
+The same two bridges run at consolidation scale: **six operating lines** (Fulfillment, Delivery,
+Distribution, Freight, Air, Services) × **two employee classes** (hourly, salaried) × six months,
+for a 530,000-person organization. The Hub Delivery program above sits inside the Delivery line.
 
-`make controls` exits non-zero on failure so it can gate a scheduled run.
+### The four-way bridge
 
-## Layout
+A two-way headcount/rate bridge is *wrong* at a consolidated level. The blended cost per head
+moves whenever the mix between lines shifts, even if every line lands exactly on its own planned
+rate. So the decomposition runs at line × class grain and carries a separate mix term:
 
 ```
-config/     sources.yml, guidance register, independent actuals, overrides
-src/wwops/
-  sources/  sec.py (XBRL), guidance.py (plan register), bls.py (labour market)
-  forecast.py    rolling forecast + historical backtest
-  accuracy.py    bias, MAPE, guidance hit rate by lead time
-  bridge.py      price/volume and four-way mix decompositions
-  controls.py    C1-C6
-  commentary.py  generated variance narrative
-  cli.py         one command per step of the cycle
-tests/      34 tests, including the four XBRL traps and each control grade
-docs/       SOP, data dictionary
-output/     generated close packs
+Headcount Effect = (Actual HC − Plan HC) × Plan blended rate
+Mix Effect       = Σ (ΔHC_i × (Plan rate_i − Plan blended rate))
+Rate Effect      = Σ (Plan HC_i × (Actual rate_i − Plan rate_i))
+Interaction      = Σ (ΔHC_i × ΔRate_i)
 ```
 
-## Data sources
+These four terms are an identity, not an approximation. `generate_ww_ops_headcount.py` asserts
+they reconcile to the total before it will write the dataset.
 
-| Source | Provides | Auth |
-| --- | --- | --- |
-| [SEC XBRL company facts](https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json) | Net sales, operating income, cost of sales, fulfillment expense | User-Agent with contact email |
-| [Amazon quarterly releases](https://ir.aboutamazon.com/quarterly-results) | Guidance ranges — the plan of record | None |
-| [BLS CES and JOLTS](https://api.bls.gov/publicAPI/v2/timeseries/data/) | Warehousing employment, hourly earnings, quits and hires rates | Optional free key |
+### Key findings
 
-BLS matters for headcount planning specifically: attrition and fill-rate
-assumptions are usually inherited rather than tested, and the quits rate for
-warehousing and couriers is the measured version of the number a plan assumes.
-When a plan assumes attrition improves and the industry says otherwise, that is
-a finding — available before the plan is locked rather than after it misses.
+| H1 2025 consolidated | Plan | Actual | Variance |
+|---|---|---|---|
+| Ending headcount | 535,709 | 502,739 | −32,970 (−6.15%) |
+| Starts | 197,417 | 184,288 | −13,129 |
+| Attrition | 191,645 | 211,858 | +20,213 |
+| Employee expense | $15.83B | $15.88B | **+$50.0M (+0.32%)** |
 
-## Tests
+**The headline is meaningless on its own.** That +0.32% is the residue of a **−$475.4M** favorable
+headcount effect and a **+$458.3M** unfavorable rate effect, plus **+$84.1M** of mix. Gross
+absolute bridge effects are $1,034.8M against a $50.0M net — an offset ratio of **20.7×**.
+
+**The rate effect is mostly self-inflicted.** Splitting it on a no-overtime counterfactual shows
+only 35% ($161.6M) is market wage drift. The other **$296.8M is overtime and premium pay** to
+cover the shifts the 32,970 missing heads were supposed to cover. The headcount "saving" gave
+**62% of itself straight back**.
+
+**Composition is hidden twice over.** Air is the only line above headcount plan (+7.8%) and
+carries $34.7M of the $50.0M overage on 3.8% of the heads. Salaried staff are 10.1% of headcount
+and **71% of the expense variance**, while attrition (93.0% hourly vs. 12.0% salaried annualized)
+is almost entirely an hourly problem. A single blended attrition rate of 85.1% describes neither
+population.
+
+**Headcount ties to three systems.** HRIS active (502,739) → payroll paid (504,298) → ledger FTE
+(488,461), with the reconciling items named — unpaid leave, terminations after payroll cutoff,
+contingent workers, part-time FTE conversion, capitalized labor. The three differ by 14,278
+heads, and the tie-out runs monthly against a stated 10 bps tolerance (residual 307, within).
+
+**Files:** `ww-ops-headcount-consolidation.html` · `generate_ww_ops_headcount.py` ·
+`ww_ops_headcount_queries.sql` (9 queries)
+
+---
+
+## Project 3 — Monthly close and forecast cadence (real data)
+
+The first two projects model the analysis. This one models the **rhythm**: a
+recurring FP&A cycle built as software, on real public data rather than a
+synthetic dataset.
+
+```
+make pull      # SEC XBRL company facts + BLS labour series
+make build     # parse filings into a quarterly dataset, with provenance
+make controls  # six tie-outs; exits non-zero, so it gates what follows
+make forecast  # roll the forecast, stamp a vintage, backtest for a track record
+make close     # write the close pack
+```
+
+The plan of record is **the guidance range the company publishes each quarter** —
+dated, citable, and issued before the quarter by the people who own the result.
+That makes a real plan-versus-actual cycle possible from the outside, and lets
+the pack ask not just whether the actual landed inside the range but *where in
+it*, because a company that consistently lands in the top third is guiding
+conservatively.
+
+Notable pieces: SEC XBRL parsing that survives tag migration, interleaved
+year-to-date facts, derived Q4s and restatements; a control that grades its own
+assurance and reports the years where it cannot prove anything; forecast
+accuracy reported as **bias** as well as MAPE, since a team can post excellent
+MAPE while being systematically light every quarter; and an out-of-sample
+backtest that may only ever see data available as of its vintage.
+
+Repository: [wwops-finance-cadence](https://github.com/lauchel/wwops-finance-cadence)
+· Write-up: `ops-finance-close-cadence.html`
+
+---
+
+## How to run
 
 ```bash
-make test
+pip install pandas numpy
+
+python generate_data.py                # 40-hub weekly package plan/actual
+python generate_headcount_data.py      # support org roll forward + cost-to-serve join
+python generate_ww_ops_headcount.py    # consolidated 6-line headcount & employee expense
 ```
 
-34 tests. The ones worth reading are the four XBRL traps in
-`tests/test_sec_parsing.py`, and in `tests/test_analysis.py`:
-`test_c1_refuses_to_claim_assurance_it_does_not_have`,
-`test_backtest_never_sees_the_future`, and
-`test_mix_effect_appears_only_when_the_mix_moves`.
+Each script writes CSVs to `data/` and prints the full analysis summary — every figure quoted
+above and on the dashboards comes from that output. The SQL runs against any SQLite or Postgres
+instance loaded from those CSVs:
 
-The fixture in `tests/fixtures/` has invented values and real *structure* — it
-exists so the parsing logic can be exercised offline, and `make demo` labels
-everything it produces as synthetic.
+```bash
+sqlite3 ops.db
+.mode csv
+.import data/hub_delivery_weekly.csv hub_delivery_weekly
+.import data/hub_roster.csv hub_roster
+.import data/headcount_rollforward.csv headcount_rollforward
+.import data/open_requisitions.csv open_requisitions
+.import data/ww_ops_headcount.csv ww_ops_headcount
+.import data/ww_ops_source_reconciliation.csv ww_ops_source_reconciliation
+.read ww_ops_headcount_queries.sql
+```
+
+## Why these projects
+
+Built to reflect the core responsibilities of Amazon's Worldwide Operations Finance roles:
+consolidated monthly, quarterly and annual planning cycles; headcount and employee expense
+forecasting across business lines; variance decomposition into drivers a business owner can act
+on; cross-checking data against multiple source systems for accuracy; and workforce productivity
+analysis — all built on SQL and reproducible, documented Python rather than a spreadsheet whose
+logic lives in one person's head.
