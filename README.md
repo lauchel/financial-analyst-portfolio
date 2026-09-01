@@ -118,6 +118,39 @@ heads, and the tie-out runs monthly against a stated 10 bps tolerance (residual 
 
 ---
 
+## Project 3 — Monthly close and forecast cadence (real data)
+
+The first two projects model the analysis. This one models the **rhythm**: a
+recurring FP&A cycle built as software, on real public data rather than a
+synthetic dataset.
+
+```
+make pull      # SEC XBRL company facts + BLS labour series
+make build     # parse filings into a quarterly dataset, with provenance
+make controls  # six tie-outs; exits non-zero, so it gates what follows
+make forecast  # roll the forecast, stamp a vintage, backtest for a track record
+make close     # write the close pack
+```
+
+The plan of record is **the guidance range the company publishes each quarter** —
+dated, citable, and issued before the quarter by the people who own the result.
+That makes a real plan-versus-actual cycle possible from the outside, and lets
+the pack ask not just whether the actual landed inside the range but *where in
+it*, because a company that consistently lands in the top third is guiding
+conservatively.
+
+Notable pieces: SEC XBRL parsing that survives tag migration, interleaved
+year-to-date facts, derived Q4s and restatements; a control that grades its own
+assurance and reports the years where it cannot prove anything; forecast
+accuracy reported as **bias** as well as MAPE, since a team can post excellent
+MAPE while being systematically light every quarter; and an out-of-sample
+backtest that may only ever see data available as of its vintage.
+
+Repository: [wwops-finance-cadence](https://github.com/lauchel/wwops-finance-cadence)
+· Write-up: `ops-finance-close-cadence.html`
+
+---
+
 ## How to run
 
 ```bash
