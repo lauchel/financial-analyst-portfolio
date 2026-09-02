@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Middle Mile Linehaul — Cost per Mile vs Cost per Package | Rachel Lau</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#131A22;--navy-2:#232F3E;--navy-3:#37475A;
+--orange:#FF9900;--orange-dark:#E88A00;--orange-light:#FFA41C;
+--cream:#FAF7F4;--smoke:#EAEDED;--smoke-dark:#DDD9D0;
+--text:#0F1111;--text-mid:#565959;--text-light:#8A8D8F;
+--border:#D5D9D9;--white:#FFFFFF;
+--green:#067D62;--green-bg:#E9F6F1;
+--red:#B12704;--red-bg:#FDEDEA;
+--blue:#2B5C8A;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--cream);color:var(--text);line-height:1.65;font-size:15px}
+
+nav{background:var(--navy);padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--orange)}
+.nav-name{font-size:14px;font-weight:600;letter-spacing:0.04em;color:var(--white)}
+.nav-links{display:flex;gap:1.75rem}
+.nav-links a{font-size:12px;color:var(--smoke);text-decoration:none;letter-spacing:0.06em;transition:color 0.15s}
+.nav-links a:hover{color:var(--orange-light)}
+
+.route-strip{background:var(--navy-2);height:4px;position:relative;overflow:hidden}
+.route-strip::before{content:'';position:absolute;top:50%;left:0;right:0;height:2px;background-image:linear-gradient(90deg,var(--orange) 0 10px,transparent 10px 20px);background-size:20px 2px;transform:translateY(-50%)}
+
+.p-hero{background:var(--navy);padding:4rem 4rem 3rem;position:relative;overflow:hidden}
+.p-hero-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+.p-eyebrow{font-family:'SF Mono',Consolas,monospace;font-size:11px;letter-spacing:0.08em;color:var(--orange-light);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.p-eyebrow::before{content:'';width:8px;height:8px;background:var(--orange);border-radius:50%;display:inline-block}
+.p-title{font-size:34px;font-weight:700;line-height:1.25;color:var(--white);letter-spacing:-0.01em;margin-bottom:1.1rem}
+.p-title .accent{color:var(--orange-light)}
+.p-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
+.p-tag{border-radius:3px;padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:0.03em;background:var(--navy-3);color:var(--smoke);border:1px solid rgba(255,255,255,0.1)}
+.p-summary{font-size:15px;color:var(--smoke);line-height:1.7;max-width:520px}
+
+.merge-scene{position:relative;height:170px}
+.merge-scene svg{width:100%;height:100%}
+.flow{stroke-dasharray:5 7;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+
+.disclosure{background:var(--smoke);border:1px solid var(--border);border-left:4px solid var(--orange);padding:1rem 1.5rem;margin:1.75rem auto 0;max-width:960px;font-size:13px;color:var(--text-mid);line-height:1.7}
+.disclosure strong{color:var(--text)}
+
+.content{max-width:960px;margin:0 auto;padding:3rem 4rem}
+.stop{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.stop-pin{width:26px;height:26px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stop-pin svg{width:14px;height:14px}
+.section-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-light);font-weight:600}
+.section-title{font-size:24px;font-weight:700;color:var(--text)}
+.section-title .accent{color:var(--orange-dark)}
+.content p{color:var(--text-mid);margin-bottom:1.1rem;max-width:680px;font-size:14.5px}
+.content section{margin-bottom:3rem;position:relative;padding-left:13px;border-left:2px dashed var(--smoke-dark)}
+.content section:last-child{border-left:2px dashed transparent}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
+.stat-row.four{grid-template-columns:repeat(4,1fr)}
+.stat-box{background:var(--white);border:1px solid var(--border);border-top:3px solid var(--orange);padding:1.25rem;text-align:center;border-radius:2px}
+.stat-num{font-size:23px;font-weight:700;color:var(--navy-2)}
+.stat-num.pos{color:var(--green)}
+.stat-num.neg{color:var(--red)}
+.stat-label{font-size:11px;letter-spacing:0.03em;text-transform:uppercase;color:var(--text-light);margin-top:6px;line-height:1.45}
+
+.chart-frame{background:var(--white);border:1px solid var(--border);padding:1.25rem 1rem 0.75rem;margin:1.5rem 0;position:relative}
+.chart-frame::before{content:attr(data-tag);position:absolute;top:-10px;right:16px;background:var(--navy-2);color:var(--white);font-size:10px;font-weight:700;letter-spacing:0.05em;padding:2px 8px;border-radius:2px}
+.chart-frame svg{width:100%;height:auto;display:block}
+.chart-caption{font-size:12px;color:var(--text-light);margin-top:0.75rem;text-align:center}
+
+.bridge-list{list-style:none;margin:1.5rem 0}
+.bridge-list li{display:grid;grid-template-columns:190px 1fr auto;gap:1rem;align-items:center;padding:0.85rem 0;border-bottom:1px solid var(--border);font-size:13px}
+.bridge-list li.net{border-bottom:none;border-top:2px solid var(--navy-2);background:var(--smoke)}
+.bridge-list .label{color:var(--text);font-weight:600}
+.bridge-list .label small{display:block;font-weight:400;color:var(--text-light);font-size:11.5px;line-height:1.45}
+.bridge-list .bar-bg{background:var(--smoke);height:8px;border-radius:2px;position:relative}
+.bridge-list li.net .bar-bg{background:var(--smoke-dark)}
+.bridge-list .bar{height:8px;border-radius:2px;position:absolute;top:0}
+.bridge-list .bar.fav{background:var(--green);right:50%}
+.bridge-list .bar.unfav{background:var(--orange);left:50%}
+.bridge-list .val{font-weight:700;text-align:right;min-width:96px;font-variant-numeric:tabular-nums}
+.bridge-list .val.fav{color:var(--green)}
+.bridge-list .val.unfav{color:var(--orange-dark)}
+
+.rf-wrap{overflow-x:auto;margin:1.5rem 0}
+.rf-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--white);border:1px solid var(--border);min-width:520px}
+.rf-table th{background:var(--navy-2);color:var(--white);font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;padding:0.7rem 0.9rem;text-align:right;white-space:nowrap}
+.rf-table th:first-child{text-align:left}
+.rf-table td{padding:0.6rem 0.9rem;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums;color:var(--text-mid);white-space:nowrap}
+.rf-table td:first-child{text-align:left;color:var(--text);white-space:normal}
+.rf-table tr.sub td:first-child{padding-left:1.6rem}
+.rf-table tr.total td{font-weight:700;color:var(--text);background:var(--smoke);border-top:2px solid var(--navy-2)}
+.rf-table tr.memo td{font-size:12px;color:var(--text-light);background:var(--cream)}
+.rf-table tr.flag td{background:var(--green-bg)}
+.rf-table .fav{color:var(--green);font-weight:600}
+.rf-table .unfav{color:var(--red);font-weight:600}
+.rf-table .note{font-size:11.5px;color:var(--text-light);text-align:left;white-space:normal;min-width:200px}
+.rf-note{font-size:12px;color:var(--text-light);margin-top:-0.5rem;margin-bottom:1.5rem;line-height:1.6;max-width:680px}
+
+.comp-list{margin:1.5rem 0;background:var(--white);border:1px solid var(--border);padding:0.4rem 1.1rem}
+.comp-row{display:grid;grid-template-columns:120px 92px 1fr 84px;gap:0.9rem;align-items:center;padding:0.7rem 0;border-bottom:1px solid var(--border);font-size:13px}
+.comp-row:last-child{border-bottom:none}
+.comp-row.head{font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);font-weight:700}
+.comp-row.consol{border-top:2px solid var(--navy-2);font-weight:700;color:var(--text)}
+.comp-name{font-weight:600;color:var(--text)}
+.comp-hc{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-mid)}
+.comp-bar-bg{height:20px;position:relative;background:linear-gradient(90deg,transparent 0 calc(50% - 1px),var(--smoke-dark) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px) 100%)}
+.comp-bar{position:absolute;top:4px;height:12px;border-radius:2px}
+.comp-bar.pos{background:var(--orange);left:50%}
+.comp-bar.neg{background:var(--green);right:50%}
+.comp-val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.comp-val.pos{color:var(--orange-dark)}
+.comp-val.neg{color:var(--green)}
+
+.metric-duel{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin:1.5rem 0}
+.duel-side{background:var(--white);padding:1.4rem 1.3rem}
+.duel-side.bad{background:var(--red-bg)}
+.duel-label{font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);font-weight:700}
+.duel-num{font-size:30px;font-weight:700;color:var(--navy-2);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.duel-side.bad .duel-num{color:var(--red)}
+.duel-sub{font-size:12px;color:var(--text-light)}
+.duel-verdict{font-size:13px;color:var(--text-mid);margin-top:9px;line-height:1.55;border-top:1px solid var(--border);padding-top:9px}
+
+.flow-eq{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;background:var(--white);border:1px solid var(--border);padding:1.3rem 1rem;margin:1.5rem 0}
+.eq-item{text-align:center;min-width:96px}
+.eq-num{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+.eq-num.up{color:var(--orange-dark)}
+.eq-num.down{color:var(--red)}
+.eq-lab{font-size:11px;color:var(--text-light);letter-spacing:0.03em;margin-top:3px}
+.eq-op{font-size:17px;color:var(--text-light);font-weight:700}
+
+.callout{background:var(--red-bg);border:1px solid var(--border);border-left:4px solid var(--red);padding:1.1rem 1.4rem;margin:1.5rem 0;font-size:13.5px;color:var(--text-mid);line-height:1.7;max-width:680px}
+.callout.good{background:var(--green-bg);border-left-color:var(--green)}
+.callout-title{font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:5px}
+.callout.good .callout-title{color:var(--green)}
+.callout strong{color:var(--text)}
+
+.action-list{margin:1.5rem 0}
+.action-item{display:flex;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--border)}
+.action-item:last-child{border-bottom:1px solid var(--border)}
+.action-box{width:22px;height:22px;border:2px solid var(--navy-2);border-radius:3px;flex-shrink:0;margin-top:2px}
+.action-item p{margin:0;font-size:14px;color:var(--text-mid)}
+
+.code-block{background:var(--navy);color:var(--smoke);padding:1.5rem;border-radius:3px;font-family:'SF Mono',Consolas,monospace;font-size:12.5px;line-height:1.7;overflow-x:auto;margin:1.5rem 0;border-left:4px solid var(--orange)}
+.code-block .cm{color:#7A8794}
+.code-block .kw{color:var(--orange-light)}
+
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:1.5rem 0}
+.stack-item{background:var(--white);padding:1.1rem}
+.stack-item .name{font-size:13.5px;font-weight:700;color:var(--navy-2);margin-bottom:4px}
+.stack-item .desc{font-size:12px;color:var(--text-light)}
+
+.xref{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--navy-2);padding:1.1rem 1.4rem;margin:1.5rem 0;font-size:13.5px;color:var(--text-mid);line-height:1.7;max-width:680px}
+.xref a{color:var(--orange-dark);font-weight:600;text-decoration:none}
+.xref a:hover{text-decoration:underline}
+
+.repo-cta{background:var(--navy);padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;border-radius:3px}
+.repo-cta .cta-title{font-size:15px;color:var(--white);font-weight:600;margin-bottom:2px}
+.repo-cta .cta-sub{font-size:12px;color:var(--smoke)}
+.repo-cta a{background:var(--orange);color:var(--navy);text-decoration:none;padding:11px 24px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;transition:background 0.15s}
+.repo-cta a:hover{background:var(--orange-light)}
+
+footer{background:var(--navy-2);padding:1.75rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer p{font-size:12px;color:var(--smoke);letter-spacing:0.03em}
+footer a{font-size:12px;color:var(--orange-light);text-decoration:none}
+
+@media(max-width:768px){
+.p-hero-inner{grid-template-columns:1fr}
+.merge-scene{height:130px}
+.p-hero,.content{padding:2.5rem 1.5rem}
+nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
+.stat-row,.stat-row.four{grid-template-columns:1fr 1fr}
+.stack-grid{grid-template-columns:1fr}
+.bridge-list li{grid-template-columns:1fr;gap:0.4rem}
+.bridge-list .val{text-align:left}
+.comp-row{grid-template-columns:1fr 84px;gap:0.4rem 0.9rem}
+.comp-bar-bg{display:none}
+.rf-table{font-size:12px}
+.p-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-name">Rachel Lau &nbsp;|&nbsp; FP&amp;A</div>
+<div class="nav-links">
+<a href="index.html#projects">← All Projects</a>
+<a href="https://github.com/lauchel/financial-analyst-portfolio" target="_blank">GitHub</a>
+</div>
+</nav>
+<div class="route-strip"></div>
+
+<div class="p-hero">
+<div class="p-hero-inner">
+<div>
+<div class="p-eyebrow">MIDDLE MILE &#183; OVER-THE-ROAD LINEHAUL</div>
+<h1 class="p-title">Transportation<br><span class="accent">Cost per Mile</span><br>vs Cost per Package</h1>
+<div class="p-tags">
+<span class="p-tag">SQL · Cost Bridge</span>
+<span class="p-tag">Fuel Surcharge Audit</span>
+<span class="p-tag">Fixed vs Variable</span>
+<span class="p-tag">Synthetic Data</span>
+</div>
+<p class="p-summary">A 60-lane middle mile linehaul network, 26 weeks, decomposed into the drivers a carrier manager can actually act on — loaded miles, empty miles, base rate, fuel, and carrier mix. The network hit its cost-per-mile target. It moved fewer packages than planned while doing it.</p>
+</div>
+<div class="merge-scene">
+<svg viewBox="0 0 280 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A tractor trailer running between two network buildings">
+<line x1="8" y1="132" x2="272" y2="132" stroke="#37475A" stroke-width="2" stroke-dasharray="9 7"/>
+<g fill="#232F3E" stroke="#FF9900" stroke-width="1.5">
+<rect x="10" y="96" width="30" height="30" rx="2"/>
+<rect x="240" y="96" width="30" height="30" rx="2"/>
+</g>
+<g fill="#FAF7F4" font-size="7.5" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">
+<text x="25" y="90">FC</text><text x="255" y="90">SORT</text>
+</g>
+<g class="flow">
+<rect x="86" y="72" width="88" height="42" rx="2" fill="#FAF7F4"/>
+<rect x="86" y="72" width="88" height="8" fill="#FF9900"/>
+<path d="M92 98 h28 M92 106 h18" stroke="#232F3E" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+<rect x="174" y="84" width="34" height="30" rx="2" fill="#37475A"/>
+<path d="M180 84 L191 95 V114 H174 V95 Z" fill="#232F3E"/>
+<rect x="191" y="95" width="15" height="12" rx="1.5" fill="#8DB8E8"/>
+<circle cx="106" cy="118" r="9" fill="#232F3E"/><circle cx="106" cy="118" r="3" fill="#8A8D8F"/>
+<circle cx="152" cy="118" r="9" fill="#232F3E"/><circle cx="152" cy="118" r="3" fill="#8A8D8F"/>
+<circle cx="192" cy="118" r="9" fill="#232F3E"/><circle cx="192" cy="118" r="3" fill="#8A8D8F"/>
+</g>
+<text x="140" y="30" fill="#FF9900" font-size="10" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">$2.20 / MILE</text>
+<text x="140" y="47" fill="#FAF7F4" font-size="10" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">$0.708 / PACKAGE</text>
+<text x="140" y="60" fill="#8A8D8F" font-size="7.5" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">one of these hit plan</text>
+</svg>
+</div>
+</div>
+</div>
+
+<div style="padding:0 4rem">
+<div class="disclosure">
+<strong>Data disclosure:</strong> Amazon does not publish lane-level linehaul costs, carrier rates, or fleet commitments, and this is not real Amazon data. The dataset is synthetic — built to be <em>structurally</em> realistic using published truckload economics: dry van contract linehaul around $2.05 per mile excluding fuel, spot at a premium to contract, truckload empty mileage in the high single digits to mid teens, and a fuel surcharge computed the way real contracts compute it, from a diesel index against a contractual peg and assumed MPG. Every assumption is documented inline in the generation script.
+</div>
+</div>
+
+<div class="content">
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M3 6h13v9H3z M16 9h4l1 3v3h-5z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><div class="section-label">Stop 01 · The problem</div></div>
+<div class="section-title">Two metrics. <span class="accent">Opposite answers.</span></div>
+<p>Transportation runs on cost per mile. It is the number in the weekly review, the number carriers are negotiated against, and the number a network is judged on. It is also, on its own, capable of being completely wrong about whether a half went well.</p>
+<p>This network came in <strong>$5.70M over plan</strong> on $58.79M. Cost per mile explains almost none of it.</p>
+
+<div class="metric-duel">
+<div class="duel-side">
+<div class="duel-label">Cost per mile</div>
+<div class="duel-num">+3.02%</div>
+<div class="duel-sub">$2.138 plan → $2.203 actual</div>
+<div class="duel-verdict">Reads as a modest rate problem. A few points over on a network that grew — the kind of variance that gets absorbed into a footnote.</div>
+</div>
+<div class="duel-side bad">
+<div class="duel-label">Cost per package</div>
+<div class="duel-num">+10.68%</div>
+<div class="duel-sub">$0.639 plan → $0.708 actual</div>
+<div class="duel-verdict">Reads as a serious problem. Three and a half times the miss, on the metric that reflects what the business actually pays to move a box.</div>
+</div>
+</div>
+
+<p>Both numbers are correct. They disagree because they have different denominators, and the denominator moved:</p>
+
+<div class="flow-eq">
+<div class="eq-item"><div class="eq-num up">+3.6%</div><div class="eq-lab">Loads run</div></div>
+<div class="eq-op">→</div>
+<div class="eq-item"><div class="eq-num up">+6.5%</div><div class="eq-lab">Miles driven</div></div>
+<div class="eq-op">→</div>
+<div class="eq-item"><div class="eq-num down">−0.9%</div><div class="eq-lab">Packages moved</div></div>
+</div>
+
+<p>The network ran <strong>more loads, drove more miles, and delivered fewer packages</strong> than the plan called for. Miles per package rose 7.4%. That 7.4% is the entire gap between the two metrics — and it is invisible to cost per mile by construction, because miles are the thing cost per mile divides by.</p>
+
+<div class="stat-row four">
+<div class="stat-box"><div class="stat-num">$58.79M</div><div class="stat-label">H1 Plan Linehaul Cost</div></div>
+<div class="stat-box"><div class="stat-num neg">+$5.70M</div><div class="stat-label">Total Variance (+9.70%)</div></div>
+<div class="stat-box"><div class="stat-num">60</div><div class="stat-label">Lanes Tracked</div></div>
+<div class="stat-box"><div class="stat-num">29.3M</div><div class="stat-label">Miles Run</div></div>
+</div>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M3 20h18"/><path d="M4 16l6-5 4 3 6-8"/><path d="M4 6l6 4 4-2 6 6"/></svg></div><div class="section-label">Stop 02 · The divergence</div></div>
+<div class="section-title">The gap didn't close. It <span class="accent">opened</span>.</div>
+<p>If the two metrics disagreed by a constant, it would be a measurement quirk. They don't. Over 26 weeks cost per mile converged <em>toward</em> plan while cost per package moved steadily <em>away</em> from it. A weekly review watching only the first line would have seen a problem fixing itself.</p>
+
+<div class="chart-frame" data-tag="WEEKLY">
+<svg viewBox="0 0 760 230" role="img" aria-label="Weekly variance to plan. Cost per mile falls from about 5 percent over plan to about 2.5 percent over plan across 26 weeks, while cost per package rises from about 9.6 percent to about 12.7 percent over plan.">
+  <g stroke="#EAEDED" stroke-width="1">
+    <line x1="62" y1="52.1" x2="700" y2="52.1"/>
+    <line x1="62" y1="96.4" x2="700" y2="96.4"/>
+    <line x1="62" y1="140.7" x2="700" y2="140.7"/>
+  </g>
+  <g fill="#8A8D8F" font-size="10.5" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="end">
+    <text x="54" y="56">+12%</text><text x="54" y="100">+8%</text>
+    <text x="54" y="144">+4%</text><text x="54" y="189">plan</text>
+  </g>
+  <line x1="62" y1="185" x2="700" y2="185" stroke="#565959" stroke-width="1.5"/>
+  <polyline points="62.0,78.2 87.5,80.9 113.0,83.8 138.6,74.7 164.1,69.1 189.6,76.0 215.1,69.0 240.6,69.9 266.2,70.2 291.7,69.1 317.2,75.1 342.7,75.2 368.2,70.8 393.8,80.4 419.3,76.7 444.8,75.4 470.3,63.3 495.8,60.3 521.4,60.7 546.9,60.8 572.4,54.1 597.9,61.6 623.4,47.7 649.0,59.9 674.5,43.2 700.0,44.3" fill="none" stroke="#B12704" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="62.0,129.2 87.5,139.3 113.0,145.8 138.6,138.6 164.1,143.3 189.6,147.6 215.1,146.0 240.6,150.8 266.2,147.6 291.7,148.8 317.2,152.8 342.7,152.4 368.2,149.5 393.8,155.3 419.3,155.9 444.8,156.7 470.3,153.9 495.8,159.7 521.4,153.8 546.9,157.7 572.4,157.1 597.9,161.0 623.4,154.5 649.0,158.9 674.5,153.7 700.0,156.8" fill="none" stroke="#37475A" stroke-width="2.5" stroke-dasharray="7 4" stroke-linejoin="round"/>
+  <text x="704" y="44" fill="#B12704" font-size="11.5" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif">+12.7%</text>
+  <text x="704" y="160" fill="#37475A" font-size="11.5" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif">+2.5%</text>
+  <g font-size="11.5" fill="#565959" font-family="-apple-system,Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <text x="62" y="204">Wk 1</text><text x="215" y="204">Wk 7</text><text x="368" y="204">Wk 13</text>
+    <text x="521" y="204">Wk 20</text><text x="700" y="204">Wk 26</text>
+  </g>
+  <g font-size="11.5" font-family="-apple-system,Segoe UI,Arial,sans-serif">
+    <line x1="220" y1="222" x2="246" y2="222" stroke="#B12704" stroke-width="2.5"/>
+    <text x="252" y="226" fill="#565959">Cost per package vs plan</text>
+    <line x1="440" y1="222" x2="466" y2="222" stroke="#37475A" stroke-width="2.5" stroke-dasharray="7 4"/>
+    <text x="472" y="226" fill="#565959">Cost per mile vs plan</text>
+  </g>
+</svg>
+<div class="chart-caption">Weekly variance to plan. The two lines are the same dollars over different denominators — and they move in opposite directions.</div>
+</div>
+
+<p>Two things drove the denominator apart, and both are operational rather than commercial:</p>
+
+<div class="rf-wrap">
+<table class="rf-table">
+<thead><tr><th>Driver</th><th>Plan</th><th>Actual</th><th>Variance</th><th class="note">What it means</th></tr></thead>
+<tbody>
+<tr><td>Empty miles, % of total</td><td>9.0%</td><td>11.2%</td><td class="unfav">+2.2 pts</td><td class="note">Repositioning miles are billed at the same rate as loaded miles and carry no packages at all</td></tr>
+<tr><td>Trailer cube fill</td><td>87.0%</td><td>83.3%</td><td class="unfav">−3.7 pts</td><td class="note">Every load that leaves under-filled moves air at the price of freight</td></tr>
+<tr class="total"><td>= Packages per load</td><td>2,088</td><td>1,997</td><td class="unfav">−91</td><td class="note">The two combine into 7.4% more miles per package</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M3 20h18M6 20V8M11 20V4M16 20v-9M21 20v-5"/></svg></div><div class="section-label">Stop 03 · The bridge</div></div>
+<div class="section-title">Where the <span class="accent">$5.70M</span> went</div>
+<p>Linehaul cost is miles × rate, summed over lane and carrier, so it decomposes on the standard identity. Two of the terms are then split further, because their halves have different owners and different fixes:</p>
+<ul class="bridge-list">
+<li>
+<span class="label">Carrier mix<small>volume pushed to more expensive capacity</small></span>
+<span class="bar-bg"><span class="bar unfav" style="width:25%"></span></span>
+<span class="val unfav">+$2,950,000</span>
+</li>
+<li>
+<span class="label">Loaded miles<small>demand — more freight to move</small></span>
+<span class="bar-bg"><span class="bar unfav" style="width:10%"></span></span>
+<span class="val unfav">+$1,190,000</span>
+</li>
+<li>
+<span class="label">Empty miles<small>network balance — the controllable half</small></span>
+<span class="bar-bg"><span class="bar unfav" style="width:8.4%"></span></span>
+<span class="val unfav">+$980,088</span>
+</li>
+<li>
+<span class="label">Base rate<small>rate per mile, excluding fuel</small></span>
+<span class="bar-bg"><span class="bar unfav" style="width:4.2%"></span></span>
+<span class="val unfav">+$496,946</span>
+</li>
+<li>
+<span class="label">Accessorials<small>detention, layover</small></span>
+<span class="bar-bg"><span class="bar unfav" style="width:2.1%"></span></span>
+<span class="val unfav">+$251,895</span>
+</li>
+<li>
+<span class="label">Interaction<small>miles gap × rate gap</small></span>
+<span class="bar-bg"><span class="bar unfav" style="width:1.8%"></span></span>
+<span class="val unfav">+$215,678</span>
+</li>
+<li>
+<span class="label">Fuel<small>diesel index — nobody here controls it</small></span>
+<span class="bar-bg"><span class="bar fav" style="width:3.3%"></span></span>
+<span class="val fav">−$383,779</span>
+</li>
+<li>
+<span class="label">Fixed fleet<small>committed tractors</small></span>
+<span class="bar-bg"></span>
+<span class="val">$0</span>
+</li>
+<li class="net">
+<span class="label">Total variance<small>9.70% of a $58.79M plan</small></span>
+<span class="bar-bg"><span class="bar unfav" style="width:48%"></span></span>
+<span class="val unfav">+$5,700,000</span>
+</li>
+</ul>
+
+<p>Splitting miles into loaded and empty matters because they are different problems. <strong>Loaded miles are demand</strong> — the freight showed up and had to move, and $1.19M of the variance is simply the cost of doing more work. <strong>Empty miles are network balance</strong> — $980,088 spent repositioning trucks, carrying nothing. Merged into a single "miles" line, a deadhead problem reads as growth.</p>
+
+<p>The <strong>fixed fleet line is exactly zero</strong>, and that is the point rather than an omission. The dedicated commitment did not move a dollar while miles rose 6.5%, which is what makes it fixed — and which is why every incremental load above the commitment got priced at the variable rate instead of the blended average everyone quotes.</p>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M4 20V9l5-5 5 5v11"/><path d="M14 20V12h6v8"/><path d="M2 20h20"/></svg></div><div class="section-label">Stop 04 · Rate and mix</div></div>
+<div class="section-title">Separating what you <span class="accent">control</span> from what you don't</div>
+<p>Fuel came in <strong>$383,779 favorable</strong>. No one earned it. The surcharge is a contractual formula on a published diesel index — <code>(diesel − $1.25) ÷ 6.0 mpg</code> — and diesel averaged $3.52 against a plan of $3.60. Leaving that inside the rate means an index move gets discussed in a business review as though someone negotiated it.</p>
+
+<div class="stat-row">
+<div class="stat-box"><div class="stat-num">$2.138</div><div class="stat-label">Plan cost per mile</div></div>
+<div class="stat-box"><div class="stat-num neg">$2.203</div><div class="stat-label">Actual, as reported (+3.02%)</div></div>
+<div class="stat-box"><div class="stat-num neg">$2.217</div><div class="stat-label">Actual, fuel-neutral (+3.66%)</div></div>
+</div>
+
+<p>Restating actual miles at the plan's diesel assumption gives the number the team is accountable for. It is <em>worse</em> than the reported figure: a fuel tailwind was quietly offsetting 64 basis points of controllable cost. Fuel-neutral cost per mile is the metric that belongs in the review.</p>
+
+<p>The largest single driver in the bridge is mix, and it comes from one structural fact — dedicated capacity is a ceiling, not a dial:</p>
+
+<div class="rf-wrap">
+<table class="rf-table">
+<thead><tr><th>Carrier type</th><th>Cost behavior</th><th>Plan share</th><th>Actual share</th><th>All-in $/mile</th><th>Cost variance</th></tr></thead>
+<tbody>
+<tr><td>Dedicated</td><td>Fixed</td><td>68.0%</td><td>65.1%</td><td>$1.865</td><td class="fav">−$40,793</td></tr>
+<tr><td>Contracted OTR</td><td>Variable</td><td>24.9%</td><td>21.7%</td><td>$2.531</td><td class="fav">−$1,032,654</td></tr>
+<tr><td>Spot</td><td>Variable</td><td>7.0%</td><td>13.3%</td><td>$3.319</td><td class="unfav">+$6,773,327</td></tr>
+<tr class="total"><td>Network</td><td>—</td><td>100%</td><td>100%</td><td>$2.203</td><td class="unfav">+$5,700,000</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rf-note">Spot costs <strong>78% more per mile than dedicated</strong>. Its share of loads nearly doubled, from 7.0% to 13.3%, and it alone carries $6.77M of unfavorable variance — more than the entire network total, because contracted volume moving the other way offsets part of it.</p>
+
+<div class="callout">
+<div class="callout-title">Finding · The commitment was sized to the forecast, not to the risk</div>
+Fixed cost moved <strong>−0.11%</strong> while variable cost moved <strong>+24.71%</strong>. The dedicated commitment was set lane by lane against forecast volume, so every load above forecast overflowed to purchased transportation, and the overflow skewed to spot because contracted capacity is also committed in advance. A 3.6% increase in loads cost 9.70% more money because the marginal load was priced at $3.32 a mile, not the $2.14 the plan assumed.
+</div>
+
+<p>The commitment is also stranded by lane. Capacity is contracted to a specific lane, so idle tractors on an under-performing lane cannot cover overflow on a busy one. Measured <em>within</em> a lane this finds nothing — a lane below its commitment never buys spot. Measured across the network in the same week, <strong>268 spot loads over the half could have been carried by tractors that were already paid for and sitting</strong>, at a premium of <strong>$434,539</strong>.</p>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="section-label">Stop 05 · Controllership</div></div>
+<div class="section-title">Recomputing the fuel surcharge, <span class="accent">line by line</span></div>
+<p>A fuel surcharge is not a negotiated price — it is a formula on a published index with two contractual terms, a peg and an assumed MPG. Which means every invoice line can be independently recalculated and compared to what the carrier actually billed. Most transportation teams accept the surcharge as invoiced because checking it by hand is impossible at scale. As a query it takes seconds.</p>
+
+<div class="rf-wrap">
+<table class="rf-table">
+<thead><tr><th>Carrier type</th><th>Lane-weeks billed</th><th>Exceptions</th><th>Exception rate</th><th>Recoverable</th></tr></thead>
+<tbody>
+<tr><td>Contracted OTR</td><td>1,560</td><td>137</td><td class="unfav">8.8%</td><td class="unfav">$17,759</td></tr>
+<tr><td>Spot</td><td>1,560</td><td>118</td><td class="unfav">7.6%</td><td class="unfav">$7,806</td></tr>
+<tr><td>Dedicated</td><td>1,560</td><td>0</td><td class="fav">0.0%</td><td>$0</td></tr>
+<tr class="total"><td>Total</td><td>4,680</td><td>255</td><td>5.4%</td><td class="unfav">$25,565</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout good">
+<div class="callout-title">Why a $25,565 finding is worth the trouble</div>
+It is 4 basis points of spend — small, and that is the honest framing. What makes it worth building is that it is <strong>recurring, self-running and recoverable</strong>: roughly $51K a year on this network, found by a query that costs nothing to run again next month, against invoices that would otherwise have been paid as rendered. It also localises: <strong>zero exceptions on dedicated</strong>, where the surcharge is administered internally, and 8.8% on contracted, which points the conversation at specific carriers rather than at the category.
+</div>
+
+<p>The same pattern extends to the rest of the close. Miles reconcile to load records, cost components sum to invoice totals, and the bridge terms are asserted to reconcile to the total variance before anything is published — a decomposition that does not tie is not a rounding issue, it is a wrong answer.</p>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M4 4h16v4H4z M6 8v12h12V8 M10 12h4"/></svg></div><div class="section-label">Stop 06 · SQL</div></div>
+<div class="section-title">The two metrics, <span class="accent">side by side</span></div>
+<p>The whole finding is one aggregation. Putting both unit metrics in the same result set is what makes the divergence impossible to miss — and is the change that would have surfaced it in week 4 rather than at the half.</p>
+<div class="code-block">
+<span class="cm">-- Same dollars. Different denominators. Opposite conclusions.</span><br>
+<span class="kw">SELECT</span> week_num,<br>
+&nbsp;&nbsp;<span class="kw">ROUND</span>(<span class="kw">SUM</span>(actual_total_cost) / <span class="kw">SUM</span>(actual_total_miles), 4) <span class="kw">AS</span> cost_per_mile,<br>
+&nbsp;&nbsp;<span class="kw">ROUND</span>(<span class="kw">SUM</span>(actual_total_cost) / <span class="kw">SUM</span>(actual_packages), 4)&nbsp;&nbsp;&nbsp;<span class="kw">AS</span> cost_per_package,<br>
+&nbsp;&nbsp;<span class="cm">-- strip the diesel index out of the rate</span><br>
+&nbsp;&nbsp;<span class="kw">ROUND</span>((<span class="kw">SUM</span>(actual_linehaul_cost)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="kw">SUM</span>(actual_total_miles * plan_fsc_per_mile)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="kw">SUM</span>(actual_accessorials) + <span class="kw">SUM</span>(actual_fixed_fleet_cost))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ <span class="kw">SUM</span>(actual_total_miles), 4) <span class="kw">AS</span> cpm_fuel_neutral,<br>
+&nbsp;&nbsp;<span class="kw">ROUND</span>(100.0 * <span class="kw">SUM</span>(actual_empty_miles) / <span class="kw">SUM</span>(actual_total_miles), 2) <span class="kw">AS</span> empty_pct<br>
+<span class="kw">FROM</span> linehaul_weekly<br>
+<span class="kw">GROUP BY</span> week_num <span class="kw">ORDER BY</span> week_num;
+</div>
+<p>Nine queries in total cover the weekly unit metrics, the fuel-neutral restatement, loaded versus empty miles by lane and region, carrier mix with true cost per mile, the fixed and variable split, the stranded-commitment overlap, the fuel surcharge recompute control, the worst lanes with their spot exposure, and trailer utilisation.</p>
+</section>
+
+<section>
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></div><div class="section-label">Stop 07 · Action plan</div></div>
+<div class="section-title">What I would take to the <span class="accent">carrier managers</span></div>
+<div class="action-list">
+<div class="action-item">
+<div class="action-box"></div>
+<p><strong>Report cost per package next to cost per mile, every week.</strong> The two diverged for 26 straight weeks and the reported metric got better the whole time. This is a one-line change to the weekly query and it is the single highest-value item here.</p>
+</div>
+<div class="action-item">
+<div class="action-box"></div>
+<p><strong>Manage on fuel-neutral cost per mile.</strong> Diesel handed the network 64 basis points it did not earn. Restating at the plan's diesel assumption costs nothing and stops an index nobody controls from flattering — or later punishing — the result.</p>
+</div>
+<div class="action-item">
+<div class="action-box"></div>
+<p><strong>Resize the dedicated commitment against upside, not the forecast.</strong> A 3.6% volume increase cost 9.70% more because the marginal load went to spot at $3.32 versus $1.87 on dedicated. The break-even is straightforward to compute per lane: commit deeper wherever expected spot overflow exceeds the cost of an idle tractor.</p>
+</div>
+<div class="action-item">
+<div class="action-box"></div>
+<p><strong>Attack empty miles before rates.</strong> $980,088 went on repositioning, versus $496,946 on base rate. Deadhead is a network-design problem and pays back without reopening a single carrier contract — a better first conversation than a rate negotiation.</p>
+</div>
+<div class="action-item">
+<div class="action-box"></div>
+<p><strong>Run the fuel surcharge recompute monthly and take it to the two carriers involved.</strong> $25,565 in the half, zero exceptions on dedicated, 8.8% on contracted. Recoverable, recurring, and it costs one query.</p>
+</div>
+<div class="action-item">
+<div class="action-box"></div>
+<p><strong>Investigate cube fill before adding capacity.</strong> Trailer fill fell 3.7 points and packages per load fell 91. The network was asked for 3.6% more loads to move 0.9% fewer packages — some of that capacity request should be a loading question, not a procurement one.</p>
+</div>
+</div>
+</section>
+
+<section style="border-left:2px dashed transparent">
+<div class="stop"><div class="stop-pin"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9900" stroke-width="2.5"><path d="M12 2L4 7v10l8 5 8-5V7z"/><path d="M4 7l8 5 8-5M12 12v10"/></svg></div><div class="section-label">Final stop · Build</div></div>
+<div class="section-title">Stack &amp; <span class="accent">methodology</span></div>
+<div class="stack-grid">
+<div class="stack-item"><div class="name">Data generation</div><div class="desc">Python / NumPy — 60 lanes × 26 weeks × 3 carrier types, seeded; contractual fuel surcharge formula, empty-mile drift, cube fill, and lane-level dedicated commitments</div></div>
+<div class="stack-item"><div class="name">Database</div><div class="desc">SQLite, 9 queries — unit metrics, fuel-neutral restatement, empty miles, carrier mix, fixed vs variable, stranded commitment, FSC control, lane action list, utilisation</div></div>
+<div class="stack-item"><div class="name">Controls</div><div class="desc">Bridge identity asserted before the data is written; fuel surcharge recomputed line by line against the contractual formula and reconciled to invoiced</div></div>
+</div>
+
+<div class="repo-cta">
+<div>
+<div class="cta-title">Full code, data &amp; queries</div>
+<div class="cta-sub">Python generator · 9 SQL queries · synthetic dataset · documented assumptions</div>
+</div>
+<a href="https://github.com/lauchel/financial-analyst-portfolio" target="_blank">View on GitHub</a>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>Rachel Lau &nbsp;·&nbsp; FP&amp;A Portfolio &nbsp;·&nbsp; 2025</p>
+<a href="https://github.com/lauchel/financial-analyst-portfolio" target="_blank">github.com/lauchel/financial-analyst-portfolio</a>
+</footer>
+</body>
+</html>
