@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FP&A Portfolio — Rachel Lau</title>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4C97XG6Q4T"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-4C97XG6Q4T');
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--cream:#FAF7F4;--beige:#F2EBE3;--beige-dark:#E8DDD4;
+--pink:#C9768A;--pink-light:#F0D6DC;--pink-dark:#9E4F63;
+--text:#2A1F1A;--text-mid:#6B5550;--text-light:#A08880;
+--border:#E0D5CE;--white:#FFFFFF;
+}
+body{font-family:'Georgia',serif;background:var(--cream);color:var(--text);line-height:1.7;font-size:15px}
+nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+.nav-name{font-size:15px;font-weight:normal;letter-spacing:0.12em;text-transform:uppercase;color:var(--text);font-family:-apple-system,sans-serif}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:12px;color:var(--text-mid);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;font-family:-apple-system,sans-serif;transition:color 0.2s}
+.nav-links a:hover{color:var(--pink)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:480px}
+.hero-left{background:var(--pink);padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.hero-left h1{font-size:48px;font-weight:normal;line-height:1.15;color:var(--white);letter-spacing:-0.01em;margin-bottom:1.5rem}
+.hero-left h1 em{font-style:italic;opacity:0.85}
+.hero-eyebrow{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.65);font-family:-apple-system,sans-serif;margin-bottom:1.25rem}
+.hero-right{background:var(--beige);padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.hero-right p{font-size:17px;color:var(--text-mid);line-height:1.75;margin-bottom:2rem;max-width:400px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.h-stat{border-left:2px solid var(--pink-light);padding-left:1rem}
+.h-stat-num{font-size:28px;font-weight:normal;color:var(--pink);font-family:-apple-system,sans-serif}
+.h-stat-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);font-family:-apple-system,sans-serif;margin-top:2px}
+.projects-section{padding:5rem 4rem;max-width:1100px;margin:0 auto}
+.section-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-light);font-family:-apple-system,sans-serif;margin-bottom:0.75rem}
+.section-title{font-size:32px;font-weight:normal;color:var(--text);margin-bottom:3rem;line-height:1.2}
+.section-title em{font-style:italic;color:var(--pink)}
+.project-list{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.project-item{background:var(--white);padding:2.5rem 3rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;text-decoration:none;color:inherit;transition:background 0.2s;position:relative;overflow:hidden}
+.project-item:hover{background:var(--beige)}
+.project-item::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:transparent;transition:background 0.2s}
+.project-item:hover::before{background:var(--pink)}
+.proj-num{font-size:11px;color:var(--text-light);font-family:-apple-system,sans-serif;letter-spacing:0.1em;margin-right:12px}
+.proj-meta{display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;flex-wrap:wrap}
+.proj-tag{border-radius:2px;padding:3px 10px;font-size:11px;font-family:-apple-system,sans-serif;font-weight:500;letter-spacing:0.05em}
+.tag-pink{background:var(--pink-light);color:var(--pink-dark)}
+.tag-grey{background:var(--beige-dark,#E8DDD4);color:var(--text-mid)}
+.tag-real{background:#EAF5EE;color:#1A6B3A}
+.tag-amazon{background:#232F3E;color:#FF9900}
+.tag-synth{background:#EDEEF7;color:#3A3F8C}
+.tag-real{background:#E9F6F1;color:#067D62}
+.proj-title{font-size:22px;font-weight:normal;margin-bottom:0.5rem;color:var(--text)}
+.proj-desc{font-size:13px;color:var(--text-mid);line-height:1.65;max-width:580px;font-family:-apple-system,sans-serif}
+.proj-source{font-size:12px;color:var(--text-light);font-family:-apple-system,sans-serif;margin-top:1rem;letter-spacing:0.05em}
+.proj-arrow{width:40px;height:40px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:4px;transition:transform 0.2s,border-color 0.2s,background 0.2s;flex-shrink:0}
+.project-item:hover .proj-arrow{border-color:var(--pink);background:var(--pink-light);transform:translate(2px,-2px)}
+.proj-arrow svg{width:14px;height:14px;stroke:var(--pink-dark)}
+.skills-section{background:var(--beige);padding:5rem 4rem}
+.skills-inner{max-width:1100px;margin:0 auto}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.skill-item{border-top:1px solid var(--border);padding-top:1.25rem}
+.skill-name{font-size:15px;color:var(--text);margin-bottom:0.35rem}
+.skill-tools{font-size:12px;color:var(--text-light);font-family:-apple-system,sans-serif;letter-spacing:0.03em}
+.skill-bar-bg{background:var(--beige-dark,#E8DDD4);border-radius:2px;height:3px;margin-top:0.85rem}
+.skill-bar{height:3px;border-radius:2px;background:var(--pink)}
+.about-strip{background:var(--pink-dark);padding:4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-strip p{font-size:18px;color:rgba(255,255,255,0.85);line-height:1.75;font-style:italic}
+.about-strip p em{color:var(--white);font-style:normal}
+.about-right{font-size:13px;color:rgba(255,255,255,0.6);font-family:-apple-system,sans-serif;line-height:1.8}
+.about-right strong{color:rgba(255,255,255,0.9);display:block;margin-bottom:0.5rem;font-size:14px}
+footer{background:var(--white);border-top:1px solid var(--border);padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer p{font-size:12px;color:var(--text-light);font-family:-apple-system,sans-serif;letter-spacing:0.05em}
+footer a{font-size:12px;color:var(--pink);text-decoration:none;font-family:-apple-system,sans-serif;letter-spacing:0.05em}
+@media(max-width:768px){
+.hero{grid-template-columns:1fr}.hero-left,.hero-right{padding:3rem 2rem}
+.projects-section,.skills-section{padding:3rem 2rem}
+.skills-grid{grid-template-columns:1fr 1fr}
+.about-strip{grid-template-columns:1fr;padding:3rem 2rem;gap:2rem}
+.project-item{padding:1.75rem 1.5rem}
+nav{padding:0 1.5rem}footer{padding:1.5rem 2rem}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-name">Rachel Lau &nbsp;/&nbsp; FP&A</div>
+<div class="nav-links">
+<a href="#projects">Work</a>
+<a href="#skills">Skills</a>
+<a href="https://github.com/lauchel/financial-analyst-portfolio" target="_blank">GitHub</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="hero-left">
+<div class="hero-eyebrow">Financial Planning &amp; Analysis</div>
+<h1>Data-driven<br><em>financial</em><br>analysis</h1>
+</div>
+<div class="hero-right">
+<p>A showcase of FP&A skills — from capital project underwriting and three-statement modeling to SQL variance tracking on real SEC and public company filings, built to professional standards.</p>
+<div class="hero-stats">
+<div class="h-stat"><div class="h-stat-num">8</div><div class="h-stat-label">Live web apps</div></div>
+<div class="h-stat"><div class="h-stat-num">22</div><div class="h-stat-label">SQL queries</div></div>
+<div class="h-stat"><div class="h-stat-num">6</div><div class="h-stat-label">Real company datasets</div></div>
+<div class="h-stat"><div class="h-stat-num">1</div><div class="h-stat-label">Business memo</div></div>
+</div>
+</div>
+</div>
+
+<div class="projects-section" id="projects">
+<div class="section-label">Selected work</div>
+<div class="section-title">Projects &amp; <em>case studies</em></div>
+<div class="project-list">
+
+  <a href="data-center-capital-project-model.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">01</span>
+        <span class="proj-tag tag-pink">Capital Budgeting</span>
+        <span class="proj-tag tag-real">Real data</span>
+        <span class="proj-tag tag-grey">Debt Capacity &amp; DSCR</span>
+        <span class="proj-tag tag-grey">Sensitivity Analysis</span>
+      </div>
+      <div class="proj-title">Data Center Capital Project Investment Model</div>
+      <div class="proj-desc">Capital budgeting model for a 50MW data center development, built on development cost and stabilized yield assumptions sourced from Digital Realty's FY2025 public disclosures. Includes a phased 22 month construction budget, unlevered and levered IRR, NPV, DSCR and debt capacity analysis at a 55% loan to cost, and sensitivity tables flexing yield on cost and exit cap rate.</div>
+      <div class="proj-source">Source: Digital Realty Trust (DLR) FY2025 / Q4 2025 public disclosures</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="three-statement-model.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">02</span>
+        <span class="proj-tag tag-pink">Three-Statement Model</span>
+        <span class="proj-tag tag-grey">Scenario Analysis</span>
+        <span class="proj-tag tag-grey">Variance Reporting</span>
+      </div>
+      <div class="proj-title">Amazon Music — Three-Statement FP&A Model</div>
+      <div class="proj-desc">Integrated P&amp;L, balance sheet, and cash flow model forecasting Amazon Music's financials through FY2027E. Includes live assumption toggles, bull/base/bear scenario analysis, automated variance reporting vs. budget and prior periods, and executive-ready summary output. Built to mirror corporate FP&A workflows — blue inputs, black formulas, documented assumptions.</div>
+      <div class="proj-source">Data: MIDiA Research · industry estimates · Amazon reports · FY2025E–FY2027E</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="amazon-music-growth-forecast.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">03</span>
+        <span class="proj-tag tag-pink">Customer Growth Forecast</span>
+        <span class="proj-tag tag-grey">Scenario Analysis</span>
+        <span class="proj-tag tag-grey">Variance Tracker</span>
+      </div>
+      <div class="proj-title">Amazon Music — Customer Growth Forecast</div>
+      <div class="proj-desc">Interactive FP&A model forecasting MAUs, paid subscribers, revenue, and unit economics (LTV/CAC) through FY2027E. Includes live assumption toggles, bull/base/bear scenario analysis, a controllership variance tracker with ⚠ auto-alerts, and competitive benchmarking vs Spotify and Apple Music.</div>
+      <div class="proj-source">Data: MIDiA Research · industry estimates · Amazon reports · FY2025E–FY2027E</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="netflix-subscriber-analysis.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">04</span>
+        <span class="proj-tag tag-pink">Subscriber & Revenue Growth</span>
+        <span class="proj-tag tag-real">Real data</span>
+        <span class="proj-tag tag-grey">VBA automation</span>
+      </div>
+      <div class="proj-title">Netflix — Subscriber & Revenue Growth</div>
+      <div class="proj-desc">5-year financial analysis across subscriber growth by region (UCAN/EMEA/LATAM/APAC), ARPU trends, operating margin expansion from 18% to 26.7%, and guidance vs actual beats. Includes an Excel model, VBA automation suite with 4 macros, and competitive benchmarking vs Disney+ and Amazon Prime Video.</div>
+      <div class="proj-source">Source: Netflix Inc. 10-K annual reports, SEC EDGAR · FY2020–FY2024</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="spotify-growth-analytics.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">05</span>
+        <span class="proj-tag tag-pink">Growth Analytics</span>
+        <span class="proj-tag tag-real">Real data</span>
+        <span class="proj-tag tag-grey">Business memo</span>
+      </div>
+      <div class="proj-title">Spotify — Growth & Unit Economics</div>
+      <div class="proj-desc">Subscriber growth, ARPU trend, LTV/CAC analysis, segment profitability, and a full 2-page business memo. Covers FY2020–FY2024 across premium vs ad-supported revenue, conversion rate decline, and Spotify's first full year of operating profitability.</div>
+      <div class="proj-source">Source: Spotify Technology S.A. SEC 6-K filings, FY2020–FY2024</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="spotify-budget-vs-actual.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">06</span>
+        <span class="proj-tag tag-pink">SQL · Variance Analysis</span>
+        <span class="proj-tag tag-real">Real data</span>
+      </div>
+      <div class="proj-title">Spotify — Budget vs Actual Tracker</div>
+      <div class="proj-desc">Quarterly guidance vs reported results across revenue, gross margin, operating income, MAUs, and premium subscribers. Built on a 5-table normalized SQLite database with variance queries including window functions, CASE WHEN, and beat/miss scorecard.</div>
+      <div class="proj-source">Source: Spotify Technology S.A. SEC 6-K filings, FY2024</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="lvmh-geographic-analysis.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">07</span>
+        <span class="proj-tag tag-real">Real data</span>
+        <span class="proj-tag tag-grey">SQL · 5 queries</span>
+      </div>
+      <div class="proj-title">LVMH — Geographic Revenue Split</div>
+      <div class="proj-desc">5-year regional revenue breakdown across Asia, US, Europe, France, Japan, and Other markets. Includes share shift analysis, YoY growth by region, 5-yr CAGR ranking, and analyst insights on the China slowdown and Japan yen effect.</div>
+      <div class="proj-source">Source: LVMH Moët Hennessy Louis Vuitton SE annual reports, FY2020–FY2024</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="amazon_books_consolidation_model.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">08</span>
+        <span class="proj-tag tag-pink">Multi-Entity Consolidation</span>
+        <span class="proj-tag tag-grey">FX Scenario Analysis</span>
+        <span class="proj-tag tag-grey">Intercompany Reconciliation</span>
+      </div>
+      <div class="proj-title">Global Marketplace — Multi-Entity Consolidation Model</div>
+      <div class="proj-desc">Multi-entity, multi-currency P&amp;L roll up for a rare and used book marketplace operating across four countries. Includes live FX scenario toggles (strong/base/weak dollar), a blended take rate control, and a full intercompany elimination and reconciliation schedule tying entity-level books to the consolidated USD statement.</div>
+      <div class="proj-source">Illustrative model built to reflect global marketplace consolidation complexity</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="hub-delivery-variance.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">09</span>
+        <span class="proj-tag tag-amazon">SQL · Variance Bridge</span>
+        <span class="proj-tag tag-synth">Synthetic data</span>
+        <span class="proj-tag tag-grey">Headcount Roll Forward</span>
+      </div>
+      <div class="proj-title">Amazon Hub Delivery — Variance Bridge Analysis</div>
+      <div class="proj-desc">Weekly plan-vs-actual tracking across a 40-hub delivery network covering both cost lines: package cost decomposed into volume and rate effects, and a monthly headcount roll forward — starts, attrition and open requisitions — feeding an employee cost line that bridges on the same math. Twelve SQL queries, a documented Python data generator, and a written variance summary with action plan.</div>
+      <div class="proj-source">Synthetic dataset modeled on Amazon Hub Delivery job posting figures</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="ops-finance-close-cadence.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">10</span>
+        <span class="proj-tag tag-amazon">Planning &amp; Forecasting Cycle</span>
+        <span class="proj-tag tag-real">Real public data</span>
+        <span class="proj-tag tag-grey">Python · SEC XBRL · BLS</span>
+      </div>
+      <div class="proj-title">Operations Finance — Monthly Close &amp; Forecast Cadence</div>
+      <div class="proj-desc">A recurring FP&amp;A operating rhythm built as software: pull actuals from SEC XBRL filings, run six tie-out controls, refresh a rolling forecast, and score past forecasts on bias and accuracy. Uses the guidance ranges the company publishes each quarter as a real, dated plan of record to run variance against. Includes a control that grades its own assurance and reports where it cannot prove anything, an out-of-sample backtest, an SOP and 34 tests.</div>
+      <div class="proj-source">Real data — Amazon SEC filings, published quarterly guidance, and BLS labour market series</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+  <a href="transportation-linehaul-cost.html" class="project-item">
+    <div>
+      <div class="proj-meta">
+        <span class="proj-num">11</span>
+        <span class="proj-tag tag-amazon">Transportation Cost Analysis</span>
+        <span class="proj-tag tag-synth">Synthetic data</span>
+        <span class="proj-tag tag-grey">SQL · Fuel Surcharge Audit</span>
+      </div>
+      <div class="proj-title">Middle Mile Linehaul — Cost per Mile vs. Cost per Package</div>
+      <div class="proj-desc">A 60-lane over-the-road linehaul network across 26 weeks, decomposed into loaded miles, empty miles, base rate, fuel and carrier mix. The network came in 3.0% over plan on cost per mile and 10.7% over on cost per package — it ran more loads, drove more miles, and moved fewer packages. Separates the fuel surcharge from the negotiated rate, prices the fixed dedicated commitment against spot overflow, and recomputes every fuel surcharge line against the contractual formula.</div>
+      <div class="proj-source">Synthetic dataset built on published truckload economics and standard fuel surcharge mechanics</div>
+    </div>
+    <div class="proj-arrow"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.5"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></div>
+  </a>
+
+</div>
+</div>
+
+<div class="skills-section" id="skills">
+<div class="skills-inner">
+<div class="section-label">Capabilities</div>
+<div class="section-title">Skills &amp; <em>tools</em></div>
+<div class="skills-grid">
+<div class="skill-item">
+<div class="skill-name">Microsoft Excel</div>
+<div class="skill-tools">Financial modeling · Pivot tables · VBA macros · Automation suites</div>
+<div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-name">SQL</div>
+<div class="skill-tools">JOINs · Window functions · Variance queries · CASE WHEN · RANK</div>
+<div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-name">Financial Modeling</div>
+<div class="skill-tools">Three-statement · Capital budgeting · Cash flow · Budget vs actual · Unit economics</div>
+<div class="skill-bar-bg"><div class="skill-bar" style="width:85%"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-name">FP&A Reporting</div>
+<div class="skill-tools">KPI dashboards · Variance analysis · Controllership · Segment P&L</div>
+<div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-name">Capital Planning</div>
+<div class="skill-tools">IRR / NPV · DSCR & debt capacity · Sensitivity analysis · Development underwriting</div>
+<div class="skill-bar-bg"><div class="skill-bar" style="width:75%"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-name">Equity Research</div>
+<div class="skill-tools">SEC 10-K / 6-K filings · CAGR analysis · Analyst commentary · Memos</div>
+<div class="skill-bar-bg"><div class="skill-bar" style="width:75%"></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="about-strip">
+<p>"AI handles data processing. <em>The analyst</em> provides judgment, context, and the insight that turns numbers into decisions."</p>
+<div class="about-right">
+<strong>About this portfolio</strong>
+Built to demonstrate FP&A skills across capital budgeting, three-statement modeling, Excel automation, SQL database design, and public company financial analysis. Projects use real disclosures from Digital Realty, Netflix, Spotify, and LVMH, industry data for Amazon Music, and purpose-built database schemas that mirror corporate finance environments.
+<br><br>
+All models follow industry-standard conventions — blue inputs, black formulas, documented assumptions, and plain-English summaries of what the numbers are saying.
+</div>
+</div>
+
+<footer>
+<p>Rachel Lau &nbsp;·&nbsp; FP&A Portfolio &nbsp;·&nbsp; 2025</p>
+<a href="https://github.com/lauchel/financial-analyst-portfolio" target="_blank">github.com/lauchel/financial-analyst-portfolio</a>
+</footer>
+</body>
+</html>
